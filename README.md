@@ -10,7 +10,7 @@ compatibility is not implied.
 
 ## Start here
 
-1. Clone this private repository using your own GitHub authentication.
+1. Clone the repository over HTTPS; GitHub sign-in is not required.
 2. Read [the setup guide](docs/SETUP.md), including prerequisites and conflicts.
 3. Preview the installation from the checkout root:
 

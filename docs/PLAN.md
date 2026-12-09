@@ -2,7 +2,7 @@
 
 ## Goal and scope
 
-Create a private GitHub repository that versions the user's personal agent
+Maintain a public GitHub repository that versions the user's personal agent
 instructions, custom skills, self-review hook, check-output filter, and selected
 settings. Provide enough setup context for a fresh agent to install the supported
 configuration and adapt it deliberately to another harness.
@@ -13,7 +13,7 @@ of the project in which the original inventory was prepared.
 
 Success means:
 
-- The private remote contains the complete, maintainable source of the selected
+- The public remote contains the complete, maintainable source of the selected
   components, including existing tests, references, and installation utilities.
 - A fresh Linux Codex installation can be configured from the checkout without
   copying credentials, runtime state, old installations, or existing trust grants.
@@ -199,7 +199,7 @@ same-name skills; do not perform an unexplained directory migration.
 
 3. **Write the complete setup and adaptation guides.**
    README gives a short purpose, contents, and supported setup path. SETUP covers
-   private-repository cloning/authentication prerequisites, required interpreter
+   HTTPS cloning without GitHub authentication, required interpreter
    and Git versions, runtime versus development dependencies, each component's
    destination, configuration merging, dry run, install, local hook trust,
    reloading, discovery, and passing/failing smoke checks. Explain what optional
@@ -246,19 +246,17 @@ same-name skills; do not perform an unexplained directory migration.
    Perform the existing single focused self-review of task changes. Fix concrete
    issues and rerun only invalidated checks. No separate reviewer is required.
 
-5. **Create and populate the private remote.**
-   Inspect the final diff and exact tracked file set. Use an authenticated GitHub
-   capability to create the repository with private visibility explicitly set.
-   The installed `gh` CLI is a fallback because the currently exposed GitHub
-   connector does not offer repository creation. Check authentication without
-   exposing credentials. Create a conventional initial commit, push the reviewed
-   source, and verify both private visibility and the remote commit/file listing.
-   Never fall back to a public repository or push to an existing unrelated remote.
-   Report the private URL, commit, verification outcomes, and remaining setup gaps.
+5. **Publish reviewed source to the public remote.**
+   Inspect the final diff and exact tracked file set. Commit and push the reviewed
+   source to `Dzzz83/agent-workflow`, then verify the remote commit and file listing.
+   Keep credentials and local runtime state out of the tracked files. Repository
+   maintainers need authorized push access; downloading the setup over HTTPS does
+   not require GitHub authentication. Report the repository URL, commit,
+   verification outcomes, and remaining setup gaps.
 
 ## Execution decisions
 
-- Repository identity: `Dzzz83/agent-workflow`, private.
+- Repository identity: `Dzzz83/agent-workflow`, public.
 - Checkout: `~/Documents/ChatGPT/agent-workflow`.
 - Initial executable integration: Linux Codex; other harnesses have documented
   adaptation paths and require native validation before being called supported.

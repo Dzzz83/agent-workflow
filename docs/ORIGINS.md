@@ -35,7 +35,7 @@ claimed to be pinned to an upstream revision. Inspect its upstream license and a
 reviewed revision before installing it.
 
 Bundled system skills, provider plugins, credentials, hook trust, project trust,
-sessions, app runtime state, and test logs are intentionally absent. This private
+sessions, app runtime state, and test logs are intentionally absent. This
 repository does not grant or invent redistribution rights for external components.
 
 Export date: 2026-12-09.

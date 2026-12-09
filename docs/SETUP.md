@@ -15,17 +15,15 @@ The exact environment and check results are recorded in [VALIDATION.md](VALIDATI
 For another harness, start with [PORTING.md](PORTING.md). Do not execute the Codex
 installer to configure a Claude Code or Gemini CLI profile.
 
-## Clone the private repository
+## Clone the repository
 
-Authenticate GitHub locally using your preferred Git credential or SSH method.
-For GitHub CLI, use `gh auth login`, then clone:
+Clone over HTTPS without a GitHub account or authentication:
 
 ```bash
-gh repo clone Dzzz83/agent-workflow
+git clone https://github.com/Dzzz83/agent-workflow.git
 cd agent-workflow
 ```
 
-Do not put a token into the clone URL, scripts, shell examples, or Git remote.
 Read the root `AGENTS.md` if an agent is performing setup for you.
 
 ## What setup changes
