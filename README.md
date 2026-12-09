@@ -1,0 +1,71 @@
+# Agent workflow
+
+Personal engineering instructions, eight reusable skills, an automatic self-review
+hook, and concise check-output filtering. This repository keeps their source and
+setup procedures together so they can be reviewed, versioned, and restored.
+
+The executable installer targets **Linux Codex**. Claude Code, Gemini CLI, and
+other harnesses have an [adaptation guide](docs/PORTING.md); native runtime
+compatibility is not implied.
+
+## Start here
+
+1. Clone this private repository using your own GitHub authentication.
+2. Read [the setup guide](docs/SETUP.md), including prerequisites and conflicts.
+3. Preview the installation from the checkout root:
+
+   ```bash
+   python3 scripts/install-codex.py install --dry-run
+   ```
+
+4. Install after reviewing the preview:
+
+   ```bash
+   python3 scripts/install-codex.py install
+   ```
+
+5. Review/trust the local hook definitions in Codex, reload when needed, and
+   perform the guide's discovery and smoke checks.
+
+For another agent, a useful setup request is:
+
+> Read this repository's AGENTS.md, docs/SETUP.md, and docs/PORTING.md. Set up my
+> workflow for the harness I am using. Inspect my existing configuration first,
+> preserve unrelated settings, test the supported behavior, and report anything
+> that cannot be made equivalent. Do not install a Codex hook unchanged into a
+> different harness.
+
+## Contents
+
+| Path | Purpose |
+| --- | --- |
+| `instructions/AGENTS.md` | Canonical global engineering preferences |
+| `instructions/git-workflow.md` | Commit, PR-description, and PR-monitoring preferences |
+| `skills/` | Eight custom skills, including supporting references and invocation policy |
+| `hooks/self-review/` | Project change detection and one same-agent review continuation |
+| `hooks/check-output/` | Command wrapper, adapters, installer, runtime utility, and existing tests |
+| `integrations/codex/config.example.toml` | Optional settings to select and merge locally |
+| `scripts/install-codex.py` | Bundle installation, status, and reversible removal |
+| `docs/` | [Setup](docs/SETUP.md), [porting](docs/PORTING.md), [maintenance](docs/MAINTENANCE.md), [origins](docs/ORIGINS.md), and [validation](docs/VALIDATION.md) |
+
+The installer does not change `config.toml`, install third-party skills or SDKs,
+authenticate services, or transfer hook trust. Keep credentials and machine state
+outside this repository. See [maintenance](docs/MAINTENANCE.md) for updates and rollback.
+
+## Skills and triggers
+
+| Skill | Purpose |
+| --- | --- |
+| [readable-code](skills/readable-code/SKILL.md) | Human-readable implementation, fixes, and refactoring |
+| [implementation-planning](skills/implementation-planning/SKILL.md) | Grounded plans in project-root `docs/PLAN.md` |
+| [project-handoff](skills/project-handoff/SKILL.md) | Fresh-chat continuation context in `docs/HANDOFF.md` |
+| [project-architecture](skills/project-architecture/SKILL.md) | Implemented-system overview in `docs/ARCHITECTURE.md` or an existing equivalent |
+| [debugging](skills/debugging/SKILL.md) | Evidence-based diagnosis and authorized repair, with `docs/DEBUG.md` |
+| [project-cleanup](skills/project-cleanup/SKILL.md) | Explicitly requested cleanup using concrete evidence |
+| [research](skills/research/SKILL.md) | Explicitly requested research saved under `docs/research/` |
+| [project-verification](skills/project-verification/SKILL.md) | Focused checks with accurate interpretation of actual results |
+
+Skills load when relevant to the task. In Codex, use `$project-cleanup` to invoke
+cleanup explicitly; its metadata disables implicit invocation. Research requires
+an explicit research request, while ordinary factual lookups do not activate it.
+Plans, diagnosis, and documentation requests retain their own authorization scope.

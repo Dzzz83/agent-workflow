@@ -1,0 +1,29 @@
+# Selected preferences only. Merge fields you want into your own configuration.
+# The bundle installer does not write config.toml or select a model for you.
+# Recheck supported fields against your installed Codex surface/version.
+
+model_reasoning_effort = "medium"
+model_verbosity = "low"
+model_reasoning_summary = "concise"
+
+# Retain or choose your own model and permissions. These are optional examples.
+# model = "<available-model-id>"
+# approval_policy = "on-request"
+# sandbox_mode = "workspace-write"
+
+[desktop]
+show-context-window-usage = true
+preventSleepWhileRunning = true
+
+# To preserve Git-writing preferences, copy the corresponding section's text from
+# instructions/git-workflow.md into the app's commit/PR/PR-watch instruction fields.
+# Their configuration keys in the inspected app were:
+# git-commit-instructions, git-pr-instructions, git-pr-watch-instructions.
+# Do not also inject the same text through another always-loaded source.
+
+# Optional Linux notifications need bash and notify-send. Set the top-level notify
+# key only if your Codex version supports it; do not put it under [desktop].
+# Example value: ["notify-send", "Codex", "Task completed!"]
+
+# Unity MCP, plugin sign-in, and app-managed browser/Node runtime settings are
+# separate integrations. Follow docs/SETUP.md rather than copying runtime paths.
