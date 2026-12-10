@@ -31,7 +31,7 @@ Read the root `AGENTS.md` if an agent is performing setup for you.
 | Component | Destination and behavior |
 | --- | --- |
 | Global rules | `~/.codex/AGENTS.md`, from `instructions/AGENTS.md` |
-| Eight skills | Fresh profiles use `~/.agents/skills/<name>/`. Existing profiles with these skills in `~/.codex/skills/` retain that working location. |
+| Nine skills | Fresh profiles use `~/.agents/skills/<name>/`. Existing profiles with these skills in `~/.codex/skills/` retain that working location. |
 | Self-review | Files under the selected Codex home's `hooks/self-review/` |
 | Output filter | Content-addressed `hooks/pytest-output-filter-<hash>/` directory |
 | Hook registrations | Merge the owned three event groups into the Codex home's `hooks.json`; preserve unrelated entries |
@@ -84,13 +84,37 @@ Remove `--dry-run` to install. Use exactly the same paths for status and uninsta
 Paths may contain spaces when shell-quoted. No executable Python code or trust
 records need to be copied from the original workstation.
 
+## Update an existing installation
+
+Review and preserve local checkout changes before pulling. From the repository
+root, update the source and preview deployment:
+
+```bash
+git pull --ff-only
+python3 scripts/install-codex.py install --dry-run
+```
+
+Resolve any reported conflicts, then deploy and check the installed files:
+
+```bash
+python3 scripts/install-codex.py install
+python3 scripts/install-codex.py status
+```
+
+For a custom profile, supply the same `--codex-home` and `--skills-home` paths used
+for its original installation on every installer command. A Git pull updates
+the checkout; the installer updates the deployed copies, including newly added
+skills. Follow the activation checks below and the recovery guidance in
+[MAINTENANCE.md](MAINTENANCE.md). Do not discard local edits or use `--replace`
+merely to make an update succeed.
+
 ## Activate and verify in Codex
 
 Installation is not proof of discovery or behavior. Use a fresh chat or restart
 the appropriate Codex surface if it does not reload the installed files.
 
 1. Inspect the global instruction file selected by that surface. Confirm the
-   skill list includes the eight names once, with the intended paths.
+   skill list includes the nine names once, with the intended paths.
 2. Open the local `/hooks` interface, or the desktop hook review interface.
    Inspect and trust the generated definitions there. Never copy old trusted
    hashes or bypass trust as part of ordinary setup.
@@ -120,6 +144,37 @@ CLI wrappers and desktop engines can differ. Inspect the binary actually used
 by your surface. This command queries the app-server hook interface; it does not
 establish model compliance. See the filter's README for its deterministic runtime
 smoke utility and optional integration flags.
+
+## Use project refactoring
+
+After confirming discovery, invoke `$project-refactoring` for substantive code
+or architecture restructuring. It prioritizes understandability and ease of
+change, using clear responsibilities, testability, and simplicity where they
+address an observed maintenance problem. Required behavior and compatibility
+remain constraints. Read the [skill](../skills/project-refactoring/SKILL.md) for
+its complete workflow.
+
+For an assessment before deciding what to change:
+
+```text
+Use $project-refactoring to assess this project. Identify the most significant
+difficulties in understanding, changing, and testing it. Recommend a focused
+refactoring scope with concrete evidence and acceptance criteria. Do not change
+code yet.
+```
+
+For implementation with a selected scope:
+
+```text
+Use $project-refactoring to refactor <component> so that <specific maintenance
+task> is easier. Preserve its required behavior and public contracts. Inspect
+the affected callers and tests, present a proportionate plan, then implement
+and verify the change.
+```
+
+Discovery confirms availability; it does not establish that an agent follows the
+workflow or that a particular refactor improves the project. Check the resulting
+changes and the task's actual verification evidence.
 
 ## Optional settings and integrations
 

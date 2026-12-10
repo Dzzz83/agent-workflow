@@ -43,7 +43,9 @@ class InstallationTests(unittest.TestCase):
         baseline = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
         self.run_setup()
         self.assertEqual(baseline, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
-        self.assertEqual(len(list(self.skills.glob("*/SKILL.md"))), 8)
+        expected_skills = {path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")}
+        installed_skills = {path.parent.name for path in self.skills.glob("*/SKILL.md")}
+        self.assertEqual(installed_skills, expected_skills)
         self.assertEqual((self.codex / "AGENTS.md").read_bytes(), (ROOT / "instructions/AGENTS.md").read_bytes())
         self.assertEqual(len(self.hooks()["hooks"]["Stop"]), 1)
 

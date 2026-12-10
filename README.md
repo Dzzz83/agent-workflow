@@ -1,6 +1,6 @@
 # Agent workflow
 
-Personal engineering instructions, eight reusable skills, an automatic self-review
+Personal engineering instructions, nine reusable skills, an automatic self-review
 hook, and concise check-output filtering. This repository keeps their source and
 setup procedures together so they can be reviewed, versioned, and restored.
 
@@ -41,7 +41,7 @@ For another agent, a useful setup request is:
 | --- | --- |
 | `instructions/AGENTS.md` | Canonical global engineering preferences |
 | `instructions/git-workflow.md` | Commit, PR-description, and PR-monitoring preferences |
-| `skills/` | Eight custom skills, including supporting references and invocation policy |
+| `skills/` | Nine custom skills, including supporting references and invocation policy |
 | `hooks/self-review/` | Project change detection and one same-agent review continuation |
 | `hooks/check-output/` | Command wrapper, adapters, installer, runtime utility, and existing tests |
 | `integrations/codex/config.example.toml` | Optional settings to select and merge locally |
@@ -60,6 +60,7 @@ outside this repository. See [maintenance](docs/MAINTENANCE.md) for updates and 
 | [implementation-planning](skills/implementation-planning/SKILL.md) | Grounded plans in project-root `docs/PLAN.md` |
 | [project-handoff](skills/project-handoff/SKILL.md) | Fresh-chat continuation context in `docs/HANDOFF.md` |
 | [project-architecture](skills/project-architecture/SKILL.md) | Implemented-system overview in `docs/ARCHITECTURE.md` or an existing equivalent |
+| [project-refactoring](skills/project-refactoring/SKILL.md) | Justified code and architecture restructuring with behavior preservation |
 | [debugging](skills/debugging/SKILL.md) | Evidence-based diagnosis and authorized repair, with `docs/DEBUG.md` |
 | [project-cleanup](skills/project-cleanup/SKILL.md) | Explicitly requested cleanup using concrete evidence |
 | [research](skills/research/SKILL.md) | Explicitly requested research saved under `docs/research/` |
@@ -69,3 +70,6 @@ Skills load when relevant to the task. In Codex, use `$project-cleanup` to invok
 cleanup explicitly; its metadata disables implicit invocation. Research requires
 an explicit research request, while ordinary factual lookups do not activate it.
 Plans, diagnosis, and documentation requests retain their own authorization scope.
+
+For assessment and implementation examples, see
+[using project refactoring](docs/SETUP.md#use-project-refactoring).

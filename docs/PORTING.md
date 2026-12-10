@@ -1,6 +1,6 @@
 # Adapt the workflow to another harness
 
-The canonical policy and eight skill bodies are portable workflow content. Hook
+The canonical policy and nine skill bodies are portable workflow content. Hook
 protocols, registration, loading rules, permissions, and app settings are harness
 features. The executable integration in this repository is Linux Codex. The
 Claude Code and Gemini CLI mappings below are documentation-based starting points;
@@ -28,7 +28,7 @@ the mappings below can become stale.
 | Explicit-only cleanup | `agents/openai.yaml`: `allow_implicit_invocation: false` | Render skill frontmatter with `disable-model-invocation: true` | Verify the installed version's invocation controls; do not assume Codex metadata is enforced |
 
 Use generated installation copies or native imports to keep a single maintained
-policy source. Do not maintain eight manually divergent skill forks. Ensure the
+policy source. Do not maintain manually divergent skill forks. Ensure the
 new harness can discover supporting references at their relative paths.
 
 Keep `research` limited to explicit research requests. Keep cleanup explicitly
