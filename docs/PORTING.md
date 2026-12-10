@@ -25,17 +25,20 @@ the mappings below can become stale.
 | Global instructions | Default `~/.codex/AGENTS.md` | Personal `~/.claude/CLAUDE.md`; check current loading/import rules | Personal `~/.gemini/GEMINI.md`; verify current context configuration |
 | Personal skills | Documented `~/.agents/skills`; this bundle preserves an existing working legacy Codex location | `~/.claude/skills/<name>/SKILL.md` | `~/.gemini/skills` or documented `~/.agents/skills` alias |
 | Hook configuration | Codex home's `hooks.json` | Native `settings.json` hook configuration | Native `settings.json` hook configuration |
-| Explicit-only cleanup | `agents/openai.yaml`: `allow_implicit_invocation: false` | Render skill frontmatter with `disable-model-invocation: true` | Verify the installed version's invocation controls; do not assume Codex metadata is enforced |
+| Cleanup selection | `agents/openai.yaml`: `allow_implicit_invocation: true`; a cleanup request is still required | Preserve natural-language selection and the requested cleanup scope using native controls | Verify native selection controls; do not assume Codex metadata is enforced |
 
 Use generated installation copies or native imports to keep a single maintained
 policy source. Do not maintain manually divergent skill forks. Ensure the
 new harness can discover supporting references at their relative paths.
 
-Keep `research` limited to explicit research requests. Keep cleanup explicitly
-requested and preserve any required explicit skill-invocation mechanism. Planning
-should preserve plan-only requests; debugging must preserve diagnosis-only scope
-and the explicit authorization requirement for workarounds. Do not turn skill
-installation into permission to execute those workflows.
+Keep `research` limited to explicit research requests. Allow natural-language
+cleanup requests to select project-cleanup while retaining its requested scope
+and audit-only boundaries. An ordinary handoff includes bounded preparation and
+affected documentation updates; full-project cleanup requires its own request,
+and handoff-only requests skip preparation. Planning should preserve plan-only
+requests; debugging must preserve diagnosis-only scope and the explicit
+authorization requirement for workarounds. Do not turn skill installation into
+permission to execute those workflows.
 
 If native skill loading is absent, explain the limitation and provide explicit
 on-demand loading of the requested skill's file. Do not concatenate all skills

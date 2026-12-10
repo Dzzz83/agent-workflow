@@ -58,7 +58,7 @@ outside this repository. See [maintenance](docs/MAINTENANCE.md) for updates and 
 | --- | --- |
 | [readable-code](skills/readable-code/SKILL.md) | Human-readable implementation, fixes, and refactoring |
 | [implementation-planning](skills/implementation-planning/SKILL.md) | Grounded plans in project-root `docs/PLAN.md` |
-| [project-handoff](skills/project-handoff/SKILL.md) | Fresh-chat continuation context in `docs/HANDOFF.md` |
+| [project-handoff](skills/project-handoff/SKILL.md) | Scoped preparation and documentation updates, then continuation context in `docs/HANDOFF.md` |
 | [project-architecture](skills/project-architecture/SKILL.md) | Implemented-system overview in `docs/ARCHITECTURE.md` or an existing equivalent |
 | [project-refactoring](skills/project-refactoring/SKILL.md) | Justified code and architecture restructuring with behavior preservation |
 | [debugging](skills/debugging/SKILL.md) | Evidence-based diagnosis and authorized repair, with `docs/DEBUG.md` |
@@ -66,10 +66,13 @@ outside this repository. See [maintenance](docs/MAINTENANCE.md) for updates and 
 | [research](skills/research/SKILL.md) | Explicitly requested research saved under `docs/research/` |
 | [project-verification](skills/project-verification/SKILL.md) | Focused checks with accurate interpretation of actual results |
 
-Skills load when relevant to the task. In Codex, use `$project-cleanup` to invoke
-cleanup explicitly; its metadata disables implicit invocation. Research requires
-an explicit research request, while ordinary factual lookups do not activate it.
-Plans, diagnosis, and documentation requests retain their own authorization scope.
+Skills load when relevant to the task. Natural-language cleanup requests can
+select `project-cleanup` automatically; cleanup still requires a user request
+and follows its stated scope. An ordinary handoff includes bounded preparation
+and affected documentation updates; request a handoff only to skip preparation.
+Research requires an explicit research request, while ordinary factual lookups
+do not activate it. Plans, diagnosis, and documentation requests retain their
+own authorization scope.
 
 For assessment and implementation examples, see
 [using project refactoring](docs/SETUP.md#use-project-refactoring).

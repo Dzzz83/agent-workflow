@@ -13,8 +13,13 @@ A smaller project is useful only when the removed material is
 unnecessary or its purpose is preserved elsewhere.
 
 Run this workflow only when the user explicitly requests cleanup or a
-cleanup audit. Other skills may perform their own scoped cleanup without
-invoking this workflow.
+cleanup audit. A natural-language request, including a full-project cleanup
+request, is sufficient; the user does not need to name this skill. Automatic
+selection does not authorize cleanup beyond the requested scope.
+
+Other skills may perform their own scoped cleanup without invoking this
+workflow. An ordinary handoff request uses project-handoff for bounded
+preparation; it does not request a whole-project cleanup.
 
 ## Follow the requested scope
 

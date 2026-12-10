@@ -145,6 +145,30 @@ by your surface. This command queries the app-server hook interface; it does not
 establish model compliance. See the filter's README for its deterministic runtime
 smoke utility and optional integration flags.
 
+## Use cleanup and handoff
+
+Cleanup allows automatic skill selection from a natural-language request; an
+explicit `$project-cleanup` invocation also works. Selection does not expand
+the cleanup scope or turn an audit into permission to delete files.
+
+| Request | Intended workflow |
+| --- | --- |
+| "Make a handoff" | Scoped cleanup of current work, affected documentation updates, then the handoff |
+| "Do a full project cleanup" | Use project-cleanup across the project, with evidence and appropriate verification |
+| "Do a full project cleanup and make a handoff" | Full cleanup, affected documentation updates, then the handoff |
+| "Create the handoff only" | Inspect relevant state and write the handoff without preparation changes |
+
+The [handoff skill](../skills/project-handoff/SKILL.md) preserves essential
+context before preparation and writes the final state afterward. Its default
+cleanup stays within the current work and affected areas. Uncertain material
+is retained, and substantial or blocked follow-up work is recorded rather than
+preventing the handoff. The [cleanup skill](../skills/project-cleanup/SKILL.md)
+provides the full procedure when cleanup is requested explicitly.
+
+After updating, confirm both skills are enabled and cleanup permits automatic
+selection. Discovery and metadata checks establish availability and policy;
+they do not prove that an agent follows the workflow in a real task.
+
 ## Use project refactoring
 
 After confirming discovery, invoke `$project-refactoring` for substantive code

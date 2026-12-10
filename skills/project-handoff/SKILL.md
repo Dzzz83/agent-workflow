@@ -1,6 +1,6 @@
 ---
 name: project-handoff
-description: Create or update a project handoff so a fresh agent session can continue with the relevant context, verified progress, and clear next steps when known. Use when the user requests a handoff or asks to preserve project work for continuation in another chat.
+description: Prepare current work with scoped cleanup and affected documentation updates, then create or update a project handoff for continuation in a fresh chat. Use when the user requests a handoff or asks to preserve project work for another session; honor handoff-only requests.
 ---
 
 # Project Handoff
@@ -48,6 +48,44 @@ and unknowns. Do not turn an earlier assumption into an established fact.
 Record verification that actually ran, its outcome, and the state it
 applied to. Identify results invalidated by later changes. Do not rerun
 checks solely to make the handoff appear freshly verified.
+
+## Prepare the workspace for handoff
+
+A request to create or update a handoff includes scoped cleanup of the current
+work and updates to affected existing documentation. If the user requests a
+handoff only, skip this preparation and inspect the state needed to describe
+the work accurately.
+
+Preserve essential session knowledge before making preparation changes. Limit
+default cleanup to supported leftovers in the current work and its affected
+areas: disposable task-created artifacts, unused code introduced by the work,
+stale references, and redundant explanations whose useful content is retained.
+Preserve unrelated changes and material whose purpose or ownership is unclear.
+An untracked file is not automatically disposable.
+
+Do not invoke a whole-project cleanup merely because a handoff was requested.
+When the user also explicitly requests cleanup, use project-cleanup for that
+scope, preserving audit-only or findings-first instructions. Complete the
+authorized cleanup before documentation updates and the final handoff. Reuse
+cleanup already completed for this work rather than repeating its investigation.
+
+Update affected authoritative documentation where the work changed documented
+facts, commands, relationships, or progress. Use project-architecture for
+substantial architecture documentation updates. Preserve the existing document
+organization and keep session-specific continuation details in the handoff.
+Do not create a full documentation set or restart planning, debugging, or
+research workflows merely to record their existing results.
+
+Use readable-code if preparation changes code and project-verification for
+necessary checks. Reuse valid verification and the existing focused self-review;
+rerun only checks invalidated by subsequent changes. Do not restart completed
+preparation or add another project review when a supporting skill is used.
+
+If preparation is blocked or would require substantial additional investigation,
+preserve uncertain material and write the handoff with the deferred work and
+verification gaps visible. When little context remains, prioritize preserving
+essential knowledge over beginning a broad investigation. Refresh mutable state
+after preparation so the final handoff describes the resulting workspace.
 
 ## Write the handoff
 
@@ -150,8 +188,9 @@ Ensure important references are accessible to the intended next session.
 If information exists only in the conversation or a disposable artifact,
 preserve the necessary content or clearly identify the availability gap.
 
-Writing a handoff does not require creating or restructuring other
-documentation.
+Update affected existing documentation during preparation unless the user
+requests a handoff only. Creating or restructuring other documentation is not
+automatically required; keep such changes proportionate to the requested work.
 
 ## Keep the document economical and cache friendly
 
