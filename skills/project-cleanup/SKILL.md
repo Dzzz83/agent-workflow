@@ -32,17 +32,11 @@ or applied cleanup. Use the conversation and existing authorization.
 - When the user requests findings before deletion, present those
   findings and wait for their decision.
 
-Do not add an approval checkpoint when implementation is already
-authorized. Ask only when a missing decision materially affects
-correctness or scope.
-
 Follow the requested scope: a document, directory, subsystem, current
 changes, or the whole project. Inspect related files when necessary to
 establish usage or complete an authorized change.
 
-For ordinary coding work, use readable-code and the existing
-self-review. Do not turn every implementation task into a project-wide
-cleanup.
+Do not turn every implementation task into a project-wide cleanup.
 
 Removing disposable artifacts created during a task remains routine
 cleanup; it does not require this full procedure.
@@ -122,8 +116,7 @@ project tools.
 Preserve supported behavior and compatibility unless their removal is
 authorized. Flag product decisions separately from routine cleanup.
 
-Use the readable-code skill when modifying code. Avoid introducing
-abstractions solely to eliminate superficial repetition.
+Avoid introducing abstractions solely to eliminate superficial repetition.
 
 ## Documentation
 
@@ -146,9 +139,7 @@ Distinguish current instructions from proposals, historical records,
 completed plans, and handoff context. Age or disagreement with current
 implementation alone does not make a historical record disposable.
 
-Preserve the existing organization unless restructuring is requested
-or necessary to complete the agreed consolidation. Explain consequential
-moves before applying them.
+Explain consequential document moves before applying them.
 
 Use project-architecture or project-handoff when the cleanup requires
 substantial rewriting of those documents.
@@ -229,21 +220,18 @@ Use established project tools. A passing suite does not by itself prove
 that a removed test was redundant or that an external interface was unused.
 
 Distinguish pre-existing failures from failures introduced by cleanup.
-Report checks that could not run and what remains unverified.
 
-Use the existing focused self-review to inspect the changes, deletion
-evidence, preserved behavior and information, and dangling references.
-Do not add a separate review cycle.
+Inspect deletion evidence, preserved behavior and information, and
+dangling references.
 
 Stop when the supported cleanup within scope is complete and checked.
 Further changes need concrete evidence; do not keep rewriting until
 nothing more can be imagined.
 
-Report concisely:
+Include in the report:
 
 - What was removed, consolidated, or corrected, and why.
 - Important candidates retained or deferred, with the reason.
-- Verification results and remaining limitations.
 - Any decision still needed from the user.
 
 Do not require a new cleanup report file. Use chat for ordinary findings

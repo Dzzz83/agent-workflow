@@ -12,7 +12,7 @@ that baseline and, if files changed, returns a continuation asking the same agen
 to apply global and project instructions and relevant requirements of skills
 applicable to the original task. It covers code, documentation, and other task
 artifacts using criteria appropriate to each, including `readable-code` for code
-changes and `project-verification` when running checks. It asks the agent to fix
+changes and `testing-and-validation` when running checks. It asks the agent to fix
 justified issues, inspect the fixes, and rerun only invalidated checks.
 
 The prompt reuses instructions already in context and reads missing guidance only

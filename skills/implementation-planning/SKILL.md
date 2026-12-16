@@ -9,9 +9,6 @@ Produce a plan that a human can review and an agent can execute.
 Make the intended outcome, important decisions, sequence of work,
 and evidence of success clear before implementation begins.
 
-Keep planning effort proportional to the task. A small change may need
-only a short explanation and one concrete step.
-
 ## Ground the plan in the project
 
 Read the applicable instructions, existing plans, and relevant project
@@ -26,8 +23,6 @@ Distinguish existing components from proposed additions. Mark assumptions
 and unknowns explicitly instead of filling gaps with invented details.
 
 Investigate questions whose answers could materially change the approach.
-Ask the user only when the project and available context cannot resolve
-a decision that materially affects scope or correctness.
 
 ## Define the intended outcome
 
@@ -98,18 +93,13 @@ underlying decision remains unresolved.
 
 ## Plan verification with the work
 
-Identify checks appropriate to the changed behavior and project toolchain.
-Reuse existing tests and verification procedures where practical.
-
-Cover relevant failure conditions and boundary cases alongside the normal
-path. Include compatibility or performance checks when the change makes
-them material.
+Include compatibility or performance checks when the change makes them
+material.
 
 For verification commands, specify the working directory, necessary
 environment or prerequisites, and the result that would indicate success.
 
-Distinguish expected outcomes from observed results. Do not invent test
-counts, output, or successful execution.
+Describe planned checks and expected outcomes as proposed, not performed.
 
 Record necessary verification that cannot yet be specified or performed,
 including what must be resolved before it can run.
@@ -117,10 +107,16 @@ including what must be resolved before it can run.
 For migrations or operations that can leave partial state, include
 relevant recovery or rollback steps.
 
-## Write the project plan
+## Save the project plan when needed
 
-Save the plan to `docs/PLAN.md` relative to the project root unless the
-user specifies another location.
+Use a brief inline plan for small tasks. Save or update `docs/PLAN.md`
+for complex work, work likely to continue across sessions, or when
+explicitly requested. If a small task grows into complex or continuing
+work, save the plan then.
+
+When maintaining a saved plan, follow the guidance in this section. Use
+`docs/PLAN.md` relative to the project root unless the user specifies
+another location.
 
 Read an existing plan before editing it. Update the relevant work while
 preserving useful structure, decisions, and progress. Do not overwrite
@@ -164,16 +160,14 @@ Perform one focused check of the completed plan:
 Fix concrete gaps and contradictions before presenting the plan.
 Check that the corrections resolve the identified issues.
 
-Link the saved plan and briefly explain the approach, consequential
-decisions, and any remaining questions.
+Present the plan inline or link it when saved. Briefly explain the
+approach, consequential decisions, and any remaining questions.
 
 ## Respect the planning and implementation boundary
 
-If the user requests planning only, save and present the plan, then stop.
-Planning alone does not authorize implementation.
-
-If the user has already authorized planning followed by implementation,
-continue within that scope without adding another approval step.
+If the user requests planning only, present the plan and save it when
+the criteria above apply, then stop. Planning alone does not authorize
+implementation.
 
 When resuming an existing plan, compare it with the current project state
 before relying on it. Update affected steps when discoveries change the

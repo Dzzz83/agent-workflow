@@ -1,15 +1,12 @@
 ---
 name: debugging
-description: Investigate bugs, test failures, and unexpected behavior using evidence and focused experiments; implement and verify repairs when requested. Use for diagnosis, troubleshooting, root-cause analysis, or bug-fixing requests. Maintain the current investigation in docs/DEBUG.md.
+description: Investigate bugs, test failures, and unexpected behavior using evidence and focused experiments; implement and verify repairs when requested. Use for diagnosis, troubleshooting, root-cause analysis, or bug-fixing requests. Save substantial or continuing investigations in docs/DEBUG.md, or when explicitly requested.
 ---
 
 # Debugging
 
 Establish what failed, explain why with supporting evidence, and implement
 a complete, correct repair when authorized.
-
-Make the investigation understandable to a human reviewer. Distinguish
-observations, hypotheses, conclusions, and verification gaps.
 
 ## Follow the requested scope
 
@@ -21,7 +18,7 @@ implementation. Use the conversation and existing authorization.
 - For diagnosis and proposals, explain the supported cause and recommend
   an approach, including meaningful alternatives or tradeoffs.
 - For a repair request, investigate as needed, implement the justified
-  fix, and verify it without adding an approval checkpoint.
+  fix, and verify it.
 
 When continuing from an existing diagnosis, check whether its evidence
 still applies. Do not repeat valid work or assume an earlier conclusion
@@ -37,12 +34,19 @@ substitute a workaround or expand into unrelated redesign.
 
 Diagnosis can include focused tests and temporary, reversible diagnostic
 changes within the authorized environment. Keep these distinct from a
-permanent repair and remove them when no longer needed.
+permanent repair.
 
-## Maintain docs/DEBUG.md
+## Maintain docs/DEBUG.md when needed
 
-Use `docs/DEBUG.md` relative to the project root, not the current shell
-directory. Respect an explicitly requested alternative destination.
+Create or update `docs/DEBUG.md` for substantial investigations, work
+likely to continue across sessions, or when explicitly requested. For
+small, self-contained bugs, report the diagnosis and verification in
+chat; a saved investigation is optional. If a small investigation grows
+into substantial or continuing work, start documenting it then.
+
+When maintaining a saved investigation, follow the guidance in this
+section. Use `docs/DEBUG.md` relative to the project root, not the current
+shell directory. Respect an explicitly requested alternative destination.
 
 Read the existing file before writing. Determine whether the request
 continues the same investigation or starts a new bug.
@@ -125,9 +129,8 @@ changes when relevant. Treat timing correlations as leads, not proof.
 Distinguish the reported failure from incidental warnings, downstream
 errors, and unrelated problems.
 
-Use available project evidence before asking the user for information.
-Ask for missing observations or decisions that materially affect the
-investigation; do not require the user to identify the faulty code.
+Use available project evidence before asking the user for information;
+do not require the user to identify the faulty code.
 
 ## Build a useful reproduction
 
@@ -209,9 +212,9 @@ not prove the proposed causal explanation.
 When evidence is incomplete, state the strongest supported conclusion,
 remaining alternatives, and the check needed to distinguish them.
 
-For diagnosis-only requests, update DEBUG.md and report the findings,
-recommended next step, and verification limits. Stop before implementing
-the repair.
+For diagnosis-only requests, update DEBUG.md when a saved investigation
+is warranted and report the findings, recommended next step, and
+verification limits. Stop before implementing the repair.
 
 ## Implement the justified repair
 
@@ -222,9 +225,8 @@ Make the smallest coherent change that fully addresses the defect.
 Include necessary changes across affected components; minimal does not
 mean the fewest changed lines.
 
-Use the `readable-code` skill during implementation. Use
-`implementation-planning` when the repair requires consequential design
-choices or multiple dependent steps.
+Use `implementation-planning` when the repair requires consequential
+design choices or multiple dependent steps.
 
 Preserve intended behavior outside the defect. Avoid unrelated cleanup,
 speculative generalization, or broad refactoring.
@@ -259,16 +261,12 @@ If verification contradicts the diagnosis, return to investigation.
 Remove unsuccessful task-created experimental changes when appropriate;
 preserve user changes and useful evidence.
 
-Use the existing focused self-review to inspect correctness,
-readability, maintainability, and whether the repair addresses the
-supported cause. Do not add a separate review cycle.
+Check whether the repair addresses the supported cause.
 
-Remove disposable harnesses, temporary instrumentation, and other
-unneeded task artifacts. Keep useful regression tests and DEBUG.md.
+Keep any saved DEBUG.md investigation.
 
-Update DEBUG.md with the final diagnosis, repair, actual verification
-results, and unresolved limitations.
+When maintaining DEBUG.md, update it with the final diagnosis, repair,
+actual verification results, and unresolved limitations.
 
-Report the outcome concisely, including the document path and whether
-the work is diagnosed, repaired and verified, or still inconclusive.
-Do not claim resolution when necessary verification remains unavailable.
+Include the document path when used and whether the work is diagnosed,
+repaired and verified, or still inconclusive.

@@ -1,8 +1,9 @@
 # Agent workflow
 
-Personal engineering instructions, nine reusable skills, an automatic self-review
-hook, and concise check-output filtering. This repository keeps their source and
-setup procedures together so they can be reviewed, versioned, and restored.
+Personal engineering instructions, nine reusable skills, instruction-based
+self-review, and concise check-output filtering. This repository keeps their
+source and setup procedures together so they can be reviewed, versioned, and
+restored.
 
 The executable installer targets **Linux Codex**. Claude Code, Gemini CLI, and
 other harnesses have an [adaptation guide](docs/PORTING.md); native runtime
@@ -42,7 +43,7 @@ For another agent, a useful setup request is:
 | `instructions/AGENTS.md` | Canonical global engineering preferences |
 | `instructions/git-workflow.md` | Commit, PR-description, and PR-monitoring preferences |
 | `skills/` | Nine custom skills, including supporting references and invocation policy |
-| `hooks/self-review/` | Project change detection and one same-agent review continuation |
+| `hooks/self-review/` | Optional legacy project change detection and review continuation; disabled by the bundle installer |
 | `hooks/check-output/` | Command wrapper, adapters, installer, runtime utility, and existing tests |
 | `integrations/codex/config.example.toml` | Optional settings to select and merge locally |
 | `scripts/install-codex.py` | Bundle installation, status, and reversible removal |
@@ -57,14 +58,14 @@ outside this repository. See [maintenance](docs/MAINTENANCE.md) for updates and 
 | Skill | Purpose |
 | --- | --- |
 | [readable-code](skills/readable-code/SKILL.md) | Human-readable implementation, fixes, and refactoring |
-| [implementation-planning](skills/implementation-planning/SKILL.md) | Grounded plans in project-root `docs/PLAN.md` |
+| [implementation-planning](skills/implementation-planning/SKILL.md) | Inline plans for small tasks; `docs/PLAN.md` for complex or continuing work, or explicit requests |
 | [project-handoff](skills/project-handoff/SKILL.md) | Scoped preparation and documentation updates, then continuation context in `docs/HANDOFF.md` |
 | [project-architecture](skills/project-architecture/SKILL.md) | Implemented-system overview in `docs/ARCHITECTURE.md` or an existing equivalent |
 | [project-refactoring](skills/project-refactoring/SKILL.md) | Justified code and architecture restructuring with behavior preservation |
-| [debugging](skills/debugging/SKILL.md) | Evidence-based diagnosis and authorized repair, with `docs/DEBUG.md` |
+| [debugging](skills/debugging/SKILL.md) | Evidence-based diagnosis and authorized repair; `docs/DEBUG.md` for substantial or continuing investigations, or explicit requests |
 | [project-cleanup](skills/project-cleanup/SKILL.md) | Explicitly requested cleanup using concrete evidence |
 | [research](skills/research/SKILL.md) | Explicitly requested research saved under `docs/research/` |
-| [project-verification](skills/project-verification/SKILL.md) | Focused checks with accurate interpretation of actual results |
+| [testing-and-validation](skills/testing-and-validation/SKILL.md) | Focused checks with accurate interpretation of actual results |
 
 Skills load when relevant to the task. Natural-language cleanup requests can
 select `project-cleanup` automatically; cleanup still requires a user request
@@ -72,7 +73,9 @@ and follows its stated scope. An ordinary handoff includes bounded preparation
 and affected documentation updates; request a handoff only to skip preparation.
 Research requires an explicit research request, while ordinary factual lookups
 do not activate it. Plans, diagnosis, and documentation requests retain their
-own authorization scope.
+own authorization scope. Global rules require one focused self-review and the
+smallest checks covering affected behavior; broader checks need a concrete reason.
+The mechanical review continuation is disabled to avoid an extra model turn.
 
 For assessment and implementation examples, see
 [using project refactoring](docs/SETUP.md#use-project-refactoring).

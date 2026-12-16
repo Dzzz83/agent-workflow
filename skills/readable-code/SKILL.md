@@ -11,9 +11,8 @@ implementation and the existing self-review.
 
 ## Understand the context
 
-Before editing, read the applicable project instructions and enough nearby
-code, callers, and tests to understand the relevant responsibilities,
-contracts, and conventions.
+Read enough nearby code, callers, and tests to understand the relevant
+responsibilities, contracts, and conventions.
 
 Identify the requested behavior and the constraints the implementation must
 respect. Investigate uncertainty that could materially affect correctness
@@ -33,8 +32,7 @@ operation, or hides details the caller does not need. Keep logic inline
 when extraction would merely move the same complexity elsewhere and force
 readers to navigate between fragments.
 
-Follow the project's organization and conventions. Avoid unrelated
-restructuring.
+Follow the project's organization and conventions.
 
 ## Use names that communicate meaning
 
@@ -97,9 +95,6 @@ behavior easy to identify.
 
 ## Keep the change reviewable
 
-Keep edits focused on the requested task. Avoid mixing functional changes
-with unrelated renaming, formatting, or cleanup.
-
 For behavior-preserving refinements, account for outputs, errors, side
 effects, ordering, public interfaces, and relevant performance constraints.
 
@@ -108,16 +103,9 @@ own changes when appropriate.
 
 ## Check the result once
 
-Use the task's existing self-review to inspect these criteria; do not add
-a separate automatic review cycle.
-
 For each proposed refinement, identify the specific code, the concrete
 comprehension or maintenance problem, and a proportionate improvement.
 Leave clear code alone and accept equally readable alternatives.
 
-Inspect any fixes and run the relevant checks. Rerun earlier checks when
-changes invalidate their results. Passing tests supports correctness but
-does not by itself establish readability or complete behavior preservation.
-
-Report meaningful design choices, verification results, and unresolved
-limitations concisely. Avoid a checklist recital for routine work.
+Passing tests supports correctness but does not by itself establish
+readability or complete behavior preservation.

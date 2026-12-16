@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import shlex
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -32,6 +33,70 @@ class InstallationTests(unittest.TestCase):
     def hooks(self):
         return json.loads((self.codex / "hooks.json").read_text())
 
+    def legacy_hook_groups(self):
+        groups = installer.hook_groups(self.codex, self.codex / "hooks/pytest-output-filter-0123456789abcdef")
+        command = shlex.join(["/usr/bin/python3", str(self.codex / "hooks/self-review/hook.py")])
+        for event in ("UserPromptSubmit", "Stop"):
+            groups[event] = {"hooks": [{"type": "command", "command": command, "timeout": 30}]}
+        return groups
+
+    def test_update_retires_review_hooks_and_renames_skill(self):
+        checkout = self.root / "legacy checkout"
+        for name in ("instructions", "skills", "hooks"):
+            shutil.copytree(ROOT / name, checkout / name,
+                            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        (checkout / "skills/testing-and-validation").rename(checkout / "skills/project-verification")
+        with patch.object(installer, "ROOT", checkout), patch.object(
+            installer, "hook_groups", return_value=self.legacy_hook_groups()
+        ):
+            self.run_setup()
+        self.assertEqual(len(self.hooks()["hooks"]["Stop"]), 1)
+        self.assertTrue((self.skills / "project-verification/SKILL.md").exists())
+        self.assertEqual(self.run_setup("status"), 1)
+        before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        self.run_setup(dry_run=True)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
+        self.run_setup()
+        self.assertEqual(self.run_setup("status"), 0)
+        self.assertEqual(self.hooks()["hooks"]["Stop"], [])
+        self.assertEqual(self.hooks()["hooks"]["UserPromptSubmit"], [])
+        self.assertFalse((self.skills / "project-verification/SKILL.md").exists())
+        self.assertTrue((self.skills / "testing-and-validation/SKILL.md").exists())
+        self.run_setup("uninstall")
+        self.assertEqual(self.hooks()["hooks"]["Stop"], [])
+
+    def test_preexisting_review_hooks_are_restored_on_uninstall(self):
+        self.codex.mkdir(parents=True)
+        groups = self.legacy_hook_groups()
+        review = {event: [groups[event]] for event in ("UserPromptSubmit", "Stop")}
+        (self.codex / "hooks.json").write_text(json.dumps({"hooks": review}))
+        self.run_setup()
+        self.assertEqual(self.hooks()["hooks"]["Stop"], [])
+        self.run_setup("uninstall")
+        for event, expected in review.items():
+            self.assertEqual(self.hooks()["hooks"][event], expected)
+
+    def test_modified_legacy_review_hook_is_preserved(self):
+        groups = self.legacy_hook_groups()
+        with patch.object(installer, "hook_groups", return_value=groups):
+            self.run_setup()
+        document = self.hooks()
+        document["hooks"]["Stop"][0]["hooks"][0]["timeout"] = 123
+        (self.codex / "hooks.json").write_text(json.dumps(document))
+        with self.assertRaisesRegex(RuntimeError, "Managed Stop hook was edited"):
+            self.run_setup()
+        self.assertEqual(self.hooks(), document)
+
+    def test_reenabled_review_hook_reports_drift_and_requires_reconciliation(self):
+        self.run_setup()
+        document = self.hooks()
+        document["hooks"]["Stop"].append(self.legacy_hook_groups()["Stop"])
+        (self.codex / "hooks.json").write_text(json.dumps(document))
+        self.assertEqual(self.run_setup("status"), 1)
+        with self.assertRaisesRegex(RuntimeError, "Managed Stop hook was edited"):
+            self.run_setup()
+        self.assertEqual(self.hooks(), document)
+
     def test_dry_run_does_not_create_directories(self):
         self.run_setup(dry_run=True)
         self.assertFalse(self.codex.exists())
@@ -47,7 +112,11 @@ class InstallationTests(unittest.TestCase):
         installed_skills = {path.parent.name for path in self.skills.glob("*/SKILL.md")}
         self.assertEqual(installed_skills, expected_skills)
         self.assertEqual((self.codex / "AGENTS.md").read_bytes(), (ROOT / "instructions/AGENTS.md").read_bytes())
-        self.assertEqual(len(self.hooks()["hooks"]["Stop"]), 1)
+        self.assertEqual(len(self.hooks()["hooks"]["PreToolUse"]), 1)
+        self.assertEqual(self.hooks()["hooks"]["UserPromptSubmit"], [])
+        self.assertEqual(self.hooks()["hooks"]["Stop"], [])
+        self.assertTrue((self.skills / "testing-and-validation/SKILL.md").exists())
+        self.assertFalse((self.skills / "project-verification/SKILL.md").exists())
 
     def test_unrelated_settings_and_hooks_survive_install_and_uninstall(self):
         self.codex.mkdir(parents=True)
@@ -113,17 +182,17 @@ class InstallationTests(unittest.TestCase):
     def test_modified_hook_is_not_replaced_or_removed(self):
         self.run_setup()
         document = self.hooks()
-        document["hooks"]["Stop"][0]["hooks"][0]["timeout"] = 123
+        document["hooks"]["PreToolUse"][0]["hooks"][0]["timeout"] = 123
         (self.codex / "hooks.json").write_text(json.dumps(document))
         for action in ["install", "uninstall"]:
-            with self.assertRaisesRegex(RuntimeError, "Managed Stop hook was edited"):
+            with self.assertRaisesRegex(RuntimeError, "Managed PreToolUse hook was edited"):
                 self.run_setup(action)
         self.assertEqual(self.hooks(), document)
 
     def test_changed_hook_command_requires_reconciliation(self):
         self.run_setup()
         document = self.hooks()
-        document["hooks"]["Stop"][0]["hooks"][0]["command"] = "user-replacement"
+        document["hooks"]["PreToolUse"][0]["hooks"][0]["command"] = "user-replacement"
         (self.codex / "hooks.json").write_text(json.dumps(document))
         with self.assertRaisesRegex(RuntimeError, "command changed"):
             self.run_setup()
@@ -135,14 +204,14 @@ class InstallationTests(unittest.TestCase):
 
         def changed_groups(*args):
             groups = build_groups(*args)
-            groups["Stop"]["hooks"][0]["timeout"] = 45
+            groups["PreToolUse"]["hooks"][0]["timeout"] = 45
             return groups
 
         with patch.object(installer, "hook_groups", side_effect=changed_groups):
             self.assertEqual(self.run_setup("status"), 1)
             self.run_setup()
             self.assertEqual(self.run_setup("status"), 0)
-        self.assertEqual(self.hooks()["hooks"]["Stop"][0]["hooks"][0]["timeout"], 45)
+        self.assertEqual(self.hooks()["hooks"]["PreToolUse"][0]["hooks"][0]["timeout"], 45)
 
     def test_new_source_file_is_reported_by_status(self):
         self.run_setup()
@@ -166,7 +235,7 @@ class InstallationTests(unittest.TestCase):
     def test_combined_owned_and_unrelated_handlers_require_reconciliation(self):
         self.run_setup()
         document = self.hooks()
-        document["hooks"]["Stop"][0]["hooks"].append({"type": "command", "command": "unrelated"})
+        document["hooks"]["PreToolUse"][0]["hooks"].append({"type": "command", "command": "unrelated"})
         (self.codex / "hooks.json").write_text(json.dumps(document))
         with self.assertRaisesRegex(RuntimeError, "custom group shape"):
             self.run_setup()

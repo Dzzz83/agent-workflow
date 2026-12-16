@@ -141,7 +141,7 @@ def review_prompt(paths, root):
         "Do not activate unrelated skills or repeat entire workflows solely because this review was triggered. "
         "Check correctness, clarity, maintainability, and task-specific requirements for code, documentation, "
         "and other task artifacts using criteria appropriate to each. "
-        "For code changes, use readable-code; when running checks, use project-verification. "
+        "For code changes, use readable-code; when running checks, use testing-and-validation. "
         "For each issue, establish the specific change, applicable rule, concrete problem, and proportionate fix. "
         "Fix justified issues within the authorized task scope, preserve behavior, and inspect your fixes. "
         "Read callers or surrounding code only as needed. Avoid subjective nitpicks and unrelated refactoring. "

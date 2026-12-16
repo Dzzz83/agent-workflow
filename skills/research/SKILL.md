@@ -36,9 +36,7 @@ Identify from the request and available context:
   an assessment of a particular claim.
 - Requested source preferences, depth, output, and destination.
 
-Ask only when missing information materially changes the investigation
-or conclusion. Otherwise proceed with reasonable assumptions and
-state consequential ones.
+State consequential assumptions.
 
 For project decisions, inspect enough relevant project context to
 evaluate suitability. General popularity does not establish that an
@@ -331,9 +329,5 @@ Before delivery, check that:
 - Reported checks actually ran, with their results stated accurately.
 - Links and file references identify the intended supporting material.
 
-Use the existing focused self-review where applicable; do not add
-a separate review cycle.
-
-Give the user a concise account of the main findings, consequential
-uncertainty, and the saved report's location. Research informs the
-next decision; it does not imply authorization to execute it.
+Present the main findings, consequential uncertainty, and saved report's
+location.

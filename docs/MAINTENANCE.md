@@ -30,6 +30,17 @@ with `--replace`. Local hook modifications and duplicates require manual
 reconciliation. Keep personal overrides in the existing configuration; the
 installer never writes `config.toml`.
 
+The bundle keeps self-review in global instructions and disables recognized
+mechanical review registrations on install/update. It preserves their original
+registrations for reversible uninstall. If a managed registration was locally
+edited or removed, reconcile the reported conflict before updating; do not use
+`--replace` to bypass hook ownership checks.
+
+The verification skill is now `testing-and-validation`. Recorded installations
+retire owned files from `project-verification` during update. Pre-bundle originals
+are restored rather than deleted; inspect those and any unmanaged legacy copy for
+unique edits before removing the obsolete skill from discovery.
+
 An output-filter source change creates a new content-addressed runtime directory
 and updates only the owned hook group. Files owned solely by the previous bundle
 deployment are restored/removed according to their recorded originals. Unrelated

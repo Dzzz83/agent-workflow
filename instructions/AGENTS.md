@@ -26,7 +26,7 @@ and maintainability. Keep effort and explanation proportional to the task.
 
 ## Verification
 
-- When running project checks or tests, use the `project-verification` skill.
+- When running project checks or tests, use the `testing-and-validation` skill.
   Integrate it into the current task's verification; do not add a separate
   verification or review cycle.
 - Before declaring a coding task complete, perform one focused self-review of
@@ -35,10 +35,12 @@ and maintainability. Keep effort and explanation proportional to the task.
   concrete readability, maintainability, and correctness problems within scope,
   inspect the fixes, and rerun only checks invalidated by those fixes. Avoid
   subjective rewrites and unrelated cleanup; report unresolved issues honestly.
-- Verify changed behavior with focused checks appropriate to the change,
-  including relevant failure or boundary cases.
-- Reuse existing tests where practical. Avoid redundant tests and repeated runs
-  unless further changes, failures, or new evidence justify them.
+- Run the smallest set of existing checks that covers changed behavior and
+  affected callers or integrations, including relevant failure or boundary cases.
+- Expand checks only when failures, shared dependencies, project requirements,
+  or other concrete evidence justify it. State the reason before broadening.
+- Stop once the affected checks pass. Rerun only checks invalidated by later
+  changes or new evidence. Reuse existing tests and avoid redundant coverage.
 - Reuse previous results only while the relevant code, dependencies,
   configuration, environment, and test conditions remain unchanged.
 - Do not claim a check passed unless it ran successfully. If a necessary check

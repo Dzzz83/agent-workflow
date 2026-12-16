@@ -18,8 +18,7 @@ useful across individual tasks.
 Determine whether the request is for initial documentation, a full refresh,
 or a focused update.
 
-Read applicable instructions and relevant existing documentation. Preserve
-the project's organization and terminology where they remain useful.
+Read relevant existing documentation and use the project's terminology.
 
 Use `docs/ARCHITECTURE.md` relative to the project root as the default for
 a new document. Respect a user-specified destination. If an equivalent
@@ -165,7 +164,6 @@ Remove obsolete explanations instead of appending contradictory updates.
 Keep historical reasoning only when it still explains a current constraint
 or decision; reference a decision record when one exists.
 
-Preserve accurate wording, headings, and ordering when they remain useful.
 Make localized edits instead of regenerating unchanged sections for style.
 
 Avoid unnecessary timestamps, inventories, and cosmetic changes. Record
@@ -199,8 +197,7 @@ the authorized scope. Do not require a full test run merely to update prose.
 
 Fix concrete gaps and contradictions, then inspect the corrections.
 
-Present the saved path and briefly report the coverage, important updates,
-verification performed, and remaining limitations.
+Present the saved path and scope of the documentation update.
 
 Writing architecture documentation does not authorize changing the
 implementation, introducing new project rules, or restructuring unrelated

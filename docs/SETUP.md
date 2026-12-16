@@ -32,9 +32,9 @@ Read the root `AGENTS.md` if an agent is performing setup for you.
 | --- | --- |
 | Global rules | `~/.codex/AGENTS.md`, from `instructions/AGENTS.md` |
 | Nine skills | Fresh profiles use `~/.agents/skills/<name>/`. Existing profiles with these skills in `~/.codex/skills/` retain that working location. |
-| Self-review | Files under the selected Codex home's `hooks/self-review/` |
+| Self-review | Standing global instruction; legacy hook files are retained but not registered |
 | Output filter | Content-addressed `hooks/pytest-output-filter-<hash>/` directory |
-| Hook registrations | Merge the owned three event groups into the Codex home's `hooks.json`; preserve unrelated entries |
+| Hook registrations | Enable output filtering at `PreToolUse`; remove recognized legacy review registrations at `UserPromptSubmit` and `Stop`, preserving unrelated entries |
 | Local installation records | `agent-workflow/install-state.json` and private recovery backups under the Codex home |
 
 The script never changes `config.toml`, automatically trusts hooks, installs
@@ -104,7 +104,19 @@ python3 scripts/install-codex.py status
 For a custom profile, supply the same `--codex-home` and `--skills-home` paths used
 for its original installation on every installer command. A Git pull updates
 the checkout; the installer updates the deployed copies, including newly added
-skills. Follow the activation checks below and the recovery guidance in
+skills. Managed upgrades retire the old `project-verification` files and install
+`testing-and-validation`, disable the mechanical review hooks, and retain the
+global self-review instruction. If an old skill existed before bundle installation,
+its original files are restored rather than deleted; preserve unique edits and
+remove the obsolete discovered copy after confirming the replacement. Uninstall
+can restore hook registrations that predated the original bundle installation.
+
+For an older installation without bundle state, compare any
+`project-verification` copy with `testing-and-validation`, preserve unique edits,
+and remove the obsolete discovered skill only after confirming the replacement.
+If hook registrations were manually changed or removed, reconcile the reported
+state conflict before updating; `--replace` does not override hook conflicts.
+Follow the activation checks below and the recovery guidance in
 [MAINTENANCE.md](MAINTENANCE.md). Do not discard local edits or use `--replace`
 merely to make an update succeed.
 
@@ -118,20 +130,25 @@ the appropriate Codex surface if it does not reload the installed files.
 2. Open the local `/hooks` interface, or the desktop hook review interface.
    Inspect and trust the generated definitions there. Never copy old trusted
    hashes or bypass trust as part of ordinary setup.
-3. Confirm these registrations are enabled: output filtering at `PreToolUse`,
-   review baseline at `UserPromptSubmit`, and review continuation at `Stop`.
-4. In a disposable Git project, ask for a small code or documentation change.
-   Confirm a single review continuation checks the applicable rules/skills.
-   Existing completed review findings should be reused. A discussion-only turn
-   with no monitored changes should not request another review.
+3. Confirm output filtering is enabled at `PreToolUse`. The bundle should not
+   register the legacy self-review baseline or continuation hooks. Unrelated
+   `UserPromptSubmit` and `Stop` hooks may remain.
+4. Confirm the global instructions require one focused self-review and affected
+   checks only. Small tasks use inline plans and chat diagnoses; complex or
+   continuing work, or explicit requests, use saved plans/investigations. In a
+   real coding task, inspect whether the agent follows those instructions;
+   absence of a mechanical hook does not prove review completion.
 5. In a disposable test project, run one passing and one failing supported direct
    check through the agent. Confirm summaries, exit status, useful diagnostics,
    and saved log access. The check must execute once; unsupported shell forms
    should pass through. Follow the filter README's capture/runner exclusions.
 
-The self-review hook intentionally monitors only the active project. It does not
-monitor global skill edits elsewhere. It requests a model review, not a
-mechanical guarantee of correctness or instruction compliance.
+The legacy self-review hook is optional and disabled by bundle installation,
+including updates. Its source and standalone installer remain under
+`hooks/self-review/` for deliberate opt-in; read that README before enabling it.
+It can add a model continuation after file changes. A subsequent bundle update
+may require reconciling that local override and will disable recognized review
+registrations. The standing instruction remains the default review mechanism.
 
 For no-model discovery diagnostics, the existing utility accepts your actual
 Codex engine binary and a workspace path:
@@ -263,8 +280,9 @@ verification; [VALIDATION.md](VALIDATION.md) records this repository's own resul
 - **No filtered output:** inspect the command's eligibility and tool identity.
   Shell pipelines, expansions, custom launchers, and some report/debug flags
   deliberately bypass filtering. Required unsupported commands remain valid.
-- **No self-review:** inspect whether the change was inside the monitored project,
-  whether a baseline was recorded, and whether detection reported a limit/error.
+- **No mechanical self-review prompt:** expected with the default bundle. Check
+  the agent's review evidence against the global instruction. For a deliberately
+  enabled legacy hook, consult its README for baseline and detection diagnostics.
 - **Interrupted install:** ordinary write errors roll back applied writes.
   A killed process or machine failure may need the printed recovery backup;
   inspect local state before retrying. See [MAINTENANCE.md](MAINTENANCE.md).

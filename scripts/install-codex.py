@@ -76,12 +76,13 @@ def hook_groups(codex_home, filter_home):
         return {"type": "command", "command": shlex.join(["/usr/bin/python3", str(script)]),
                 "timeout": timeout, "statusMessage": status}
 
-    review = codex_home / "hooks/self-review/hook.py"
     return {
         "PreToolUse": {"matcher": "^Bash$", "hooks": [handler(filter_home / "hook.py", 5,
                                                              "Preparing concise check output")]},
-        "UserPromptSubmit": {"hooks": [handler(review, 30, "Recording self-review baseline")]},
-        "Stop": {"hooks": [handler(review, 30, "Checking whether self-review is needed")]},
+        # Retain ownership records so updates disable the old mechanical review
+        # and uninstall can still restore registrations that predated the bundle.
+        "UserPromptSubmit": None,
+        "Stop": None,
     }
 
 
@@ -131,27 +132,23 @@ def merge_hooks(document, desired, state, codex_home, uninstall=False):
         if len(indexes) > 1:
             raise RuntimeError(f"Multiple owned {event} hooks; resolve them before installation")
         previous = state.get("hooks", {}).get(event)
-        if previous and not indexes:
+        if previous and previous["installed"] is not None and not indexes:
             raise RuntimeError(f"Managed {event} hook is missing or its command changed; reconcile it first")
         if indexes:
             current = groups[indexes[0]]
             if previous and current != previous["installed"]:
                 raise RuntimeError(f"Managed {event} hook was edited; preserve or reconcile it first")
             before = previous["before"] if previous else current
-            if uninstall:
-                if before is None:
-                    del groups[indexes[0]]
-                else:
-                    groups[indexes[0]] = before
+            target = before if uninstall else group
+            if target is None:
+                del groups[indexes[0]]
             else:
-                groups[indexes[0]] = group
+                groups[indexes[0]] = target
         else:
             before = previous["before"] if previous else None
-            if uninstall:
-                if before is not None:
-                    groups.append(before)
-            else:
-                groups.append(group)
+            target = before if uninstall else group
+            if target is not None:
+                groups.append(target)
         if not uninstall:
             state.setdefault("next_hooks", {})[event] = {"before": before, "installed": group}
     return result
@@ -228,7 +225,12 @@ def run(action, codex_home, skills_home, dry_run=False, replace=False):
                 print(f"{label}: {path}")
                 drift = True
         for event, record in state["hooks"].items():
-            if record["installed"] not in document.get("hooks", {}).get(event, []):
+            current_groups = document.get("hooks", {}).get(event, [])
+            if record["installed"] is None:
+                if any(is_owned_group(event, group, codex_home) for group in current_groups):
+                    print(f"Hook registration drift: {event}")
+                    drift = True
+            elif record["installed"] not in current_groups:
                 print(f"Hook registration drift: {event}")
                 drift = True
             elif record["installed"] != groups[event]:

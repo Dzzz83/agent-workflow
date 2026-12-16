@@ -16,8 +16,7 @@ compatibility throughout the work.
 
 Determine whether the user wants an assessment, a plan, implementation,
 or a combination. Assessment and planning alone do not authorize code
-changes. Continue an already authorized refactor without asking for
-approval for routine steps.
+changes.
 
 Identify the maintenance difficulty the refactor should address.
 When the request is broad, inspect the project and recommend focused
@@ -38,9 +37,7 @@ Express success through concrete examples, such as:
 Treat performance, security, reliability, and other additional goals
 as explicit requirements with appropriate evidence.
 
-Ask when an unresolved decision materially affects scope, required
-behavior, or the target architecture. Do not invent future requirements
-to justify restructuring.
+Do not invent future requirements to justify restructuring.
 
 ## Understand the affected system
 
@@ -90,21 +87,20 @@ keep their purposes and verification distinguishable.
 
 ## Plan and establish protection
 
-Present a proportionate plan before implementation. Use
-implementation-planning for coordinated changes or consequential
+Use implementation-planning for coordinated changes or consequential
 design choices, reusing the project's existing plan location.
 
 State the intended structure, affected boundaries, acceptance criteria,
 and relevant compatibility constraints. Include recovery arrangements
 when a migration can leave partial state.
 
-Use project-verification to establish a focused baseline and select
+Use testing-and-validation to establish a focused baseline and select
 checks. Distinguish existing failures from regressions introduced
 by the task.
 
-Reuse existing tests. Add focused characterization tests when
-important current behavior is insufficiently captured. Such tests
-document what the system does; they do not prove that it is correct.
+Add focused characterization tests when important current behavior is
+insufficiently captured. Such tests document what the system does; they
+do not prove that it is correct.
 
 Identify the observable contracts that matter: outputs, errors,
 side effects, ordering, persisted data, public interfaces, and relevant
@@ -114,8 +110,6 @@ Investigate surprising behavior before changing it. Handle a newly
 discovered bug according to the task's authorization.
 
 ## Implement in verifiable increments
-
-Use readable-code during implementation and the existing self-review.
 
 Make coherent changes that can be checked independently. Keep the
 system usable at meaningful intermediate points.
@@ -139,10 +133,6 @@ a structural change pass.
 
 ## Verify preservation and improvement
 
-Run checks appropriate to the affected boundaries, including relevant
-failure and boundary cases. Broaden verification when changes cross
-additional components or expose unresolved concerns.
-
 Check the intended structural result as well as executable behavior:
 responsibility placement, state ownership, dependency direction,
 or isolation of the selected rule.
@@ -155,9 +145,6 @@ Passing tests establish evidence only for their covered conditions.
 Distinguish demonstrated structural changes from predicted benefits,
 such as faster future development.
 
-Use one focused self-review within the existing task workflow.
-Inspect fixes and rerun only checks invalidated by changes.
-
 Update existing architecture documentation when implemented
 relationships change; use project-architecture where applicable.
 
@@ -166,8 +153,5 @@ relationships change; use project-architecture where applicable.
 Stop when the chosen acceptance criteria are met. A justified decision
 to leave a component unchanged is a valid outcome.
 
-Report the problem addressed, significant structural changes,
-verification results, tradeoffs, and remaining limitations.
-
-State what remains unverified when necessary checks cannot run.
-Keep deferred opportunities separate from completed work.
+Report the maintenance problem addressed, significant structural changes,
+and tradeoffs. Keep deferred opportunities separate from completed work.

@@ -71,15 +71,12 @@ cleanup already completed for this work rather than repeating its investigation.
 
 Update affected authoritative documentation where the work changed documented
 facts, commands, relationships, or progress. Use project-architecture for
-substantial architecture documentation updates. Preserve the existing document
-organization and keep session-specific continuation details in the handoff.
+substantial architecture documentation updates. Keep session-specific
+continuation details in the handoff.
 Do not create a full documentation set or restart planning, debugging, or
 research workflows merely to record their existing results.
 
-Use readable-code if preparation changes code and project-verification for
-necessary checks. Reuse valid verification and the existing focused self-review;
-rerun only checks invalidated by subsequent changes. Do not restart completed
-preparation or add another project review when a supporting skill is used.
+Do not restart completed preparation when a supporting skill is used.
 
 If preparation is blocked or would require substantial additional investigation,
 preserve uncertain material and write the handoff with the deferred work and
@@ -203,9 +200,8 @@ that do not help orientation or the intended continuation. Preserve
 essential constraints, reasoning, failures, and recovery information
 even when more space is needed.
 
-Preserve accurate wording, headings, and ordering when they remain
-suitable. Make localized updates instead of regenerating unchanged
-sections for stylistic reasons.
+Make localized updates instead of regenerating unchanged sections for
+stylistic reasons.
 
 Keep stable project knowledge in its existing documentation and changing
 session state in the handoff. Avoid unnecessary changes to referenced

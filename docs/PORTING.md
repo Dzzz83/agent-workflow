@@ -51,7 +51,9 @@ the harness's relevant settings/rules rather than copying Codex desktop keys.
 
 ## Adapt the self-review hook
 
-Preserve these outcomes:
+The default bundle uses the standing self-review instruction and disables this
+mechanical hook. Port the hook only if the user explicitly wants the optional
+continuation mechanism. Preserve these outcomes when doing so:
 
 1. Record a project baseline for the real user turn.
 2. Detect changes in that project without claiming authorship for every file.
@@ -105,9 +107,10 @@ the absence of the automatic reminder. Do not label either fallback equivalent.
 
 Use disposable profiles and projects. Check skill discovery and invocation
 boundaries, passing/failing commands, unsupported-command pass-through, original
-exit status and one execution, no-change turns, changed-file review, user-edited
-files, missing baselines, and one-pass loop prevention. Exercise install/update/
-disable/removal without changing unrelated settings. Retest the changed adapter,
+exit status and one execution. For the optional review hook, also check no-change
+turns, changed-file review, user-edited files, missing baselines, and one-pass loop
+prevention. Exercise installation, updates, disabling, and removal without
+changing unrelated settings. Retest the changed adapter,
 not every unrelated SDK.
 
 Record evidence in the validation document: structural checks, fixture-based
