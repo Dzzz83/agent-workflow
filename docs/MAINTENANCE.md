@@ -102,3 +102,12 @@ revision and verify content before installing; metadata in `optional-skills.json
 identifies the originally installed file but is not an upstream commit pin.
 Bundled provider plugins should be reinstalled through their supported mechanisms,
 not copied from app caches into source control.
+
+## Global handoff limit
+
+The installer owns a global Stop handler at `hooks/handoff-limit/hook.py`.
+Review/trust new definitions locally. Remove duplicate project handoff handlers
+before activation. Existing legacy self-review Stop registrations are replaced
+by the size guard; instruction-based self-review remains separate. The hook skips
+projects without `docs/HANDOFF.md`. Run its focused tests from
+`hooks/handoff-limit/` with `python3 -B -m unittest -b test_hook`.

@@ -34,7 +34,7 @@ Read the root `AGENTS.md` if an agent is performing setup for you.
 | Nine skills | Fresh profiles use `~/.agents/skills/<name>/`. Existing profiles with these skills in `~/.codex/skills/` retain that working location. |
 | Self-review | Standing global instruction; legacy hook files are retained but not registered |
 | Output filter | Content-addressed `hooks/pytest-output-filter-<hash>/` directory |
-| Hook registrations | Enable output filtering at `PreToolUse`; remove recognized legacy review registrations at `UserPromptSubmit` and `Stop`, preserving unrelated entries |
+| Hook registrations | Output filtering at `PreToolUse`, global handoff limit at `Stop`; retire legacy review registrations while preserving unrelated entries |
 | Local installation records | `agent-workflow/install-state.json` and private recovery backups under the Codex home |
 
 The script never changes `config.toml`, automatically trusts hooks, installs
@@ -131,8 +131,8 @@ the appropriate Codex surface if it does not reload the installed files.
    Inspect and trust the generated definitions there. Never copy old trusted
    hashes or bypass trust as part of ordinary setup.
 3. Confirm output filtering is enabled at `PreToolUse`. The bundle should not
-   register the legacy self-review baseline or continuation hooks. Unrelated
-   `UserPromptSubmit` and `Stop` hooks may remain.
+   register the legacy self-review baseline or continuation hooks. Confirm the
+   global handoff-limit hook is enabled at `Stop`. Unrelated hooks may remain.
 4. Confirm the global instructions route implementation/self-review to
    `readable-code` and checks/long-running execution to `testing-and-validation`. Small tasks use inline plans and chat diagnoses; complex or
    continuing work, or explicit requests, use saved plans/investigations. In a
@@ -300,21 +300,26 @@ previously configured hook may therefore remain. Inspect `/hooks` afterward.
 Empty directories and private recovery backups can remain. Keep backups until
 recovery is no longer needed; do not commit them.
 
-## Project-specific instructions and handoff guard
+## Global handoff guard and project instructions
 
-The global installer intentionally does not overwrite repository AGENTS.md files
-or install project hooks. Pull the matching project repository separately on the
-other machine. DroneSortingProject's `feat/milestone2` branch includes its tailored
-AGENTS.md, concise architecture map, handoff, and `scripts/check_handoff.py` with
-`.codex/hooks.json`. Follow its [handoff setup instructions](https://github.com/Dzzz83/DroneSortingProject/blob/feat/milestone2/docs/setup-and-troubleshooting.md#handoff-word-limit).
+The installer registers `hooks/handoff-limit/hook.py` at global `Stop`. Review
+and trust this definition locally in `/hooks`; existing output-filter trust does
+not activate the new handler. The guard resolves the Git root from the session
+working directory (or uses that directory outside Git) and checks
+`docs/HANDOFF.md` when present. Projects without that file are skipped. Alternate
+handoff paths are not automatically discovered.
 
-Review and trust that project Stop hook locally in `/hooks`; global output-filter
-trust does not activate it. It checks the 600-word handoff ceiling, requests at
-most one correction, then stops with a warning if the check still fails. There
-is no handoff CI workflow or DEBUG size checker. Other projects need their own
-appropriate instructions and hook setup; do not copy ROS/Unity constraints into
-unrelated repositories.
+Above 600 whitespace-separated words, the guard requests one correction. If the
+continued turn still fails, it stops with a warning rather than looping. It
+checks length, not relevance, and does not undo oversized writes. Remove old
+project registrations that call `scripts/check_handoff.py --hook` to avoid double
+execution; the script can remain available for manual checks. Hooks require local
+trust and can be disabled, so installation is not proof of enforcement.
 
-The nine custom skills and global rules are portable source. Provider plugins,
-local models/toolchains, authentication, app preferences and machine-specific
-configuration must be configured through their supported setup on the destination.
+The global installer does not overwrite repository AGENTS.md files. Pull each
+project separately for its tailored instructions and documents. DroneSortingProject
+uses `feat/milestone2`; its [setup guide](https://github.com/Dzzz83/DroneSortingProject/blob/feat/milestone2/docs/setup-and-troubleshooting.md#handoff-word-limit)
+explains the manual checker. There is no handoff CI workflow or DEBUG size checker.
+
+Provider plugins, authentication, app preferences and machine-specific toolchains
+still require their supported setup on the destination machine.

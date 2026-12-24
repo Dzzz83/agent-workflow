@@ -1,7 +1,7 @@
 # Agent workflow
 
 Personal engineering instructions, nine reusable skills, instruction-based
-self-review, and concise check-output filtering. This repository keeps their
+self-review, global handoff-size enforcement, and concise check-output filtering. This repository keeps their
 source and setup procedures together so they can be reviewed, versioned, and
 restored.
 

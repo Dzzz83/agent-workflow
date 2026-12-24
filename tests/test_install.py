@@ -58,7 +58,7 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
         self.run_setup()
         self.assertEqual(self.run_setup("status"), 0)
-        self.assertEqual(self.hooks()["hooks"]["Stop"], [])
+        self.assertEqual(len(self.hooks()["hooks"]["Stop"]), 1)
         self.assertEqual(self.hooks()["hooks"]["UserPromptSubmit"], [])
         self.assertFalse((self.skills / "project-verification/SKILL.md").exists())
         self.assertTrue((self.skills / "testing-and-validation/SKILL.md").exists())
@@ -71,7 +71,7 @@ class InstallationTests(unittest.TestCase):
         review = {event: [groups[event]] for event in ("UserPromptSubmit", "Stop")}
         (self.codex / "hooks.json").write_text(json.dumps({"hooks": review}))
         self.run_setup()
-        self.assertEqual(self.hooks()["hooks"]["Stop"], [])
+        self.assertEqual(len(self.hooks()["hooks"]["Stop"]), 1)
         self.run_setup("uninstall")
         for event, expected in review.items():
             self.assertEqual(self.hooks()["hooks"][event], expected)
@@ -93,7 +93,7 @@ class InstallationTests(unittest.TestCase):
         document["hooks"]["Stop"].append(self.legacy_hook_groups()["Stop"])
         (self.codex / "hooks.json").write_text(json.dumps(document))
         self.assertEqual(self.run_setup("status"), 1)
-        with self.assertRaisesRegex(RuntimeError, "Managed Stop hook was edited"):
+        with self.assertRaisesRegex(RuntimeError, "Multiple owned Stop hooks"):
             self.run_setup()
         self.assertEqual(self.hooks(), document)
 
@@ -114,7 +114,7 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual((self.codex / "AGENTS.md").read_bytes(), (ROOT / "instructions/AGENTS.md").read_bytes())
         self.assertEqual(len(self.hooks()["hooks"]["PreToolUse"]), 1)
         self.assertEqual(self.hooks()["hooks"]["UserPromptSubmit"], [])
-        self.assertEqual(self.hooks()["hooks"]["Stop"], [])
+        self.assertEqual(len(self.hooks()["hooks"]["Stop"]), 1)
         self.assertTrue((self.skills / "testing-and-validation/SKILL.md").exists())
         self.assertFalse((self.skills / "project-verification/SKILL.md").exists())
 

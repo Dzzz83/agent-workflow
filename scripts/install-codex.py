@@ -68,6 +68,7 @@ def desired_files(codex_home, skills_home):
     filter_home = codex_home / "hooks" / f"pytest-output-filter-{fingerprint}"
     for path in [*scripts, source / "README.md"]:
         files[filter_home / path.name] = path.read_bytes()
+    files[codex_home / "hooks/handoff-limit/hook.py"] = (ROOT / "hooks/handoff-limit/hook.py").read_bytes()
     return files, filter_home
 
 
@@ -82,7 +83,8 @@ def hook_groups(codex_home, filter_home):
         # Retain ownership records so updates disable the old mechanical review
         # and uninstall can still restore registrations that predated the bundle.
         "UserPromptSubmit": None,
-        "Stop": None,
+        "Stop": {"hooks": [handler(codex_home / "hooks/handoff-limit/hook.py", 5,
+                                    "Checking the handoff word limit")]},
     }
 
 
@@ -99,7 +101,8 @@ def is_owned_command(event, handler, codex_home):
     if event == "PreToolUse":
         return (script.name == "hook.py" and script.parent.parent == codex_home / "hooks"
                 and re.fullmatch(r"pytest-output-filter-[0-9a-f]{16}", script.parent.name) is not None)
-    return event in {"UserPromptSubmit", "Stop"} and script == codex_home / "hooks/self-review/hook.py"
+    return ((event in {"UserPromptSubmit", "Stop"} and script == codex_home / "hooks/self-review/hook.py")
+            or (event == "Stop" and script == codex_home / "hooks/handoff-limit/hook.py"))
 
 
 def is_owned_group(event, group, codex_home):
@@ -230,7 +233,8 @@ def run(action, codex_home, skills_home, dry_run=False, replace=False):
                 if any(is_owned_group(event, group, codex_home) for group in current_groups):
                     print(f"Hook registration drift: {event}")
                     drift = True
-            elif record["installed"] not in current_groups:
+            elif (record["installed"] not in current_groups
+                  or sum(is_owned_group(event, group, codex_home) for group in current_groups) != 1):
                 print(f"Hook registration drift: {event}")
                 drift = True
             elif record["installed"] != groups[event]:
