@@ -58,9 +58,9 @@ outside this repository. See [maintenance](docs/MAINTENANCE.md) for updates and 
 | Skill | Purpose |
 | --- | --- |
 | [readable-code](skills/readable-code/SKILL.md) | Human-readable implementation, fixes, and refactoring |
-| [implementation-planning](skills/implementation-planning/SKILL.md) | Inline plans for small tasks; `docs/PLAN.md` for complex or continuing work, or explicit requests |
-| [project-handoff](skills/project-handoff/SKILL.md) | Scoped preparation and documentation updates, then continuation context in `docs/HANDOFF.md` |
-| [project-architecture](skills/project-architecture/SKILL.md) | Implemented-system overview in `docs/ARCHITECTURE.md` or an existing equivalent |
+| [planning](skills/planning/SKILL.md) | Inline plans for small tasks; `docs/PLAN.md` for complex or continuing work, or explicit requests |
+| [handoff-docs](skills/handoff-docs/SKILL.md) | Scoped preparation and documentation updates, then continuation context in `docs/HANDOFF.md` |
+| [architecture-docs](skills/architecture-docs/SKILL.md) | Implemented-system overview in `docs/ARCHITECTURE.md` or an existing equivalent |
 | [project-refactoring](skills/project-refactoring/SKILL.md) | Justified code and architecture restructuring with behavior preservation |
 | [debugging](skills/debugging/SKILL.md) | Evidence-based diagnosis and authorized repair; `docs/DEBUG.md` for substantial or continuing investigations, or explicit requests |
 | [project-cleanup](skills/project-cleanup/SKILL.md) | Explicitly requested cleanup using concrete evidence |
@@ -73,9 +73,10 @@ and follows its stated scope. An ordinary handoff includes bounded preparation
 and affected documentation updates; request a handoff only to skip preparation.
 Research requires an explicit research request, while ordinary factual lookups
 do not activate it. Plans, diagnosis, and documentation requests retain their
-own authorization scope. Global rules require one focused self-review and the
-smallest checks covering affected behavior; broader checks need a concrete reason.
-The mechanical review continuation is disabled to avoid an extra model turn.
+own authorization scope. Global instructions route code review and verification
+to their owning skills instead of repeating those workflows. Long-running training,
+demos and benchmarks use the testing skill's startup-and-handback policy. The
+mechanical review continuation is disabled to avoid an extra model turn.
 
 For assessment and implementation examples, see
 [using project refactoring](docs/SETUP.md#use-project-refactoring).

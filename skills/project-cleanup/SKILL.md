@@ -5,235 +5,128 @@ description: Identify and remove unnecessary, redundant, or obsolete code, confi
 
 # Project Cleanup
 
-Reduce unnecessary maintenance and reading effort while preserving
-required behavior, useful information, and meaningful test coverage.
+Reduce unnecessary maintenance and reading effort while preserving required
+behavior, useful information and meaningful coverage. Judge success by what
+becomes easier to understand and maintain, not simply by deletion count.
 
-Judge cleanup by what becomes easier to understand and maintain.
-A smaller project is useful only when the removed material is
-unnecessary or its purpose is preserved elsewhere.
+## Respect the requested scope
 
-Run this workflow only when the user explicitly requests cleanup or a
-cleanup audit. A natural-language request, including a full-project cleanup
-request, is sufficient; the user does not need to name this skill. Automatic
-selection does not authorize cleanup beyond the requested scope.
+Use this workflow only for explicit cleanup or cleanup-audit requests; ordinary
+language is sufficient. Distinguish assessment, proposals and applied cleanup.
+For audits, report without edits. For implementation, briefly explain supported
+changes, apply them and verify. If findings before deletion were requested,
+present them and wait for the user's decision.
 
-Other skills may perform their own scoped cleanup without invoking this
-workflow. An ordinary handoff request uses project-handoff for bounded
-preparation; it does not request a whole-project cleanup.
+Stay within the requested document, directory, subsystem or project scope.
+Inspect related consumers as needed; do not expand routine work into project-wide
+cleanup. Other skills can perform their own bounded preparation. Removing known
+disposable task-created artifacts does not require this full workflow.
 
-## Follow the requested scope
+Read applicable instructions and inspect existing changes before editing. Preserve
+user work and active migrations. Untracked, ignored, old or unfamiliar does not
+mean disposable. Resolve consequential uncertainty before deletion; do not treat
+analyzer warnings or low reference counts as proof.
 
-Determine the target and whether the user requests an audit, proposals,
-or applied cleanup. Use the conversation and existing authorization.
+## Establish useful removal
 
-- For an audit or review, inspect and report without changing files.
-- For cleanup implementation, identify supported changes, briefly
-  explain the approach, apply them, and verify the result.
-- When the user requests findings before deletion, present those
-  findings and wait for their decision.
+Identify the targeted material's purpose, consumers and authoritative location.
+Use focused searches and inspect underlying code or content rather than relying
+on snippets. For each coherent change, establish the maintenance problem,
+supporting evidence, proposed action, useful behavior/information retained, and
+any uncertainty that could change the decision.
 
-Follow the requested scope: a document, directory, subsystem, current
-changes, or the whole project. Inspect related files when necessary to
-establish usage or complete an authorized change.
-
-Do not turn every implementation task into a project-wide cleanup.
-
-Removing disposable artifacts created during a task remains routine
-cleanup; it does not require this full procedure.
-
-## Establish the current state
-
-Read applicable project instructions and inspect relevant existing
-changes before editing. Preserve user work and distinguish it from
-changes made for this cleanup.
-
-Understand how the targeted material is used:
-
-- Code entry points, callers, exports, registrations, and side effects.
-- Build, deployment, CI, packaging, and configuration references.
-- Documentation audiences, authoritative sources, and incoming links.
-- Test discovery, fixtures, assertions, and protected behavior.
-
-Use targeted searches and existing project tools to find candidates.
-Inspect the underlying material rather than judging search snippets
-alone.
-
-Analyzer warnings, low reference counts, age, and unfamiliar naming
-are leads. Establish what they mean in this project before acting.
-
-An untracked or ignored file is not necessarily disposable.
-
-## Make findings concrete
-
-For each proposed change or coherent group, establish:
-
-- The affected file, symbol, section, or artifact.
-- Why it is unnecessary, obsolete, misleading, or redundant.
-- The evidence supporting that conclusion.
-- The proposed action and what preserves its useful purpose.
-- Any uncertainty that could change the decision.
-
-Choose among deletion, consolidation, correction, and retention.
-Stale material may need updating rather than removal.
-
-Distinguish supported findings from unresolved candidates. When evidence
-is insufficient, retain the material and explain the useful next check.
-
-Keep findings proportional. Use a short table or grouped list when it
-helps review; avoid exhaustive inventories of files that need no change.
+Choose deletion, consolidation, correction or retention. Stale material may need
+updating instead of removal. If evidence is insufficient, retain it and explain
+the next useful check. Keep findings proportional; do not inventory every file
+that needs no change.
 
 ## Code and configuration
 
-Before deleting apparently unused material, check relevant indirect
-usage: string lookups, registries, reflection, generated imports,
-framework discovery, configuration, scripts, and optional execution paths.
+Before removing apparently unused code, check relevant indirect consumers:
+registries, reflection, string loading, generated imports, framework discovery,
+scripts, configuration, serialized references and optional paths. Consider external
+consumers of public interfaces; absence of internal callers does not prove disuse.
 
-Consider consumers outside the repository when the material is exported,
-packaged, documented, or otherwise part of a supported interface.
-No internal callers does not establish that a public interface is unused.
+Compare contracts before merging similar implementations: inputs, outputs, errors,
+side effects, ordering, configuration and material performance differences.
+Similarity does not establish interchangeable behavior or justify an abstraction.
+Removing an unused binding must not remove required initialization or side effects.
 
-Check whether apparent leftovers belong to active work or an unfinished
-migration when the available project context suggests this.
+Use existing analyzers where helpful, checking their configured scope, entry points
+and limitations. Inspect bulk fixes rather than trusting automation. Update
+manifests, lockfiles, build registrations, configuration and affected callers when
+removing dependencies or options, using established tools.
 
-Before consolidating implementations, compare their contracts and
-meaningful differences: inputs, outputs, errors, side effects, ordering,
-configuration, and relevant performance characteristics.
-
-Similar-looking implementations may serve different requirements.
-Preserve those requirements when choosing a surviving implementation.
-
-Inspect expressions whose results appear unused. Removing a binding
-must not accidentally remove required initialization or another effect.
-
-Use existing analyzers when useful. Check their configured entry points,
-scope, generated inputs, and known limitations before accepting results.
-Inspect bulk fixes rather than treating them as proof of safe removal.
-
-When removing dependencies or options, update the necessary manifests,
-lockfiles, scripts, configuration, and documentation using established
-project tools.
-
-Preserve supported behavior and compatibility unless their removal is
-authorized. Flag product decisions separately from routine cleanup.
-
-Avoid introducing abstractions solely to eliminate superficial repetition.
+Preserve supported behavior and compatibility unless removal is authorized.
+Separate product decisions, bug fixes and redesign from mechanical cleanup.
 
 ## Documentation
 
-Identify each document's purpose and audience before pruning it.
-Compare current-state claims against the implementation and relevant
-configuration.
+Judge each section against the document's agreed purpose and audience. Verify
+current-state claims against relevant implementation or configuration. Apply the
+existing specialist guidance when substantially rewriting the targeted document:
 
-Consolidate repeated explanations into an appropriate authoritative
-location. Preserve useful distinctions, examples, decisions, exceptions,
-and operational instructions before removing a duplicate.
+- **HANDOFF:** essential current-task continuation context; use handoff-docs.
+- **PLAN:** necessary instructions for the agreed implementation; use planning.
+- **DEBUG:** necessary context for current unresolved bugs; use debugging.
+- **ARCHITECTURE:** essential orientation, ownership, relationships and navigation;
+  use architecture-docs.
 
-A summary and a detailed reference can legitimately cover the same topic.
-Keep repetition that helps readers use a document independently when
-that benefit justifies it.
+Remove repetition, superseded statements, unnecessary history and detail that
+does not serve that purpose. Do not retain material in an active document merely
+because it was once accurate. Replace session narratives with the current state.
+A completed repair without adequate verification remains unresolved.
 
-Replace removed explanations with useful references where needed.
-Update incoming links, navigation, and affected cross-references.
+Preserve necessary unique evidence before removing its only description. Prefer
+its existing authoritative location and precise links over copying explanations.
+Do not create archives, overflow files or replacement documents merely to keep
+unnecessary material. Historical records can remain useful in their proper place;
+age alone does not establish that evidence is disposable.
 
-Distinguish current instructions from proposals, historical records,
-completed plans, and handoff context. Age or disagreement with current
-implementation alone does not make a historical record disposable.
+A concise summary and detailed reference can legitimately serve different needs;
+keep only repetition justified by those needs. Do not automatically split or
+consolidate documents. Explain consequential moves first and update incoming
+links, navigation and cross-references together.
 
-Explain consequential document moves before applying them.
+Preserve accurate wording and useful organization. Rewrite stale or confusing
+content when warranted, but avoid cosmetic churn. Correctness and human usefulness
+take precedence over cache reuse; do not claim cache improvements without data.
 
-Use project-architecture or project-handoff when the cleanup requires
-substantial rewriting of those documents.
+## Tests, fixtures and snapshots
 
-Preserve accurate wording and stable organization where useful.
-Rewrite freely when needed for accuracy or understanding. Cache reuse
-is secondary; do not claim cache-hit improvements without measurement.
+Identify the behavior each candidate protects and what regression would make it
+fail. Before deleting a test as redundant, compare inputs, assertions, conditions,
+execution layers, failure cases and discovery. Shared helpers do not establish
+equivalence. Delete only when the requirement no longer applies or retained tests
+cover the same behavior, including unique cases, under equivalent conditions.
 
-## Tests, fixtures, and snapshots
+Preserve useful regression coverage when code moves; retarget tests as needed.
+Investigate skipped or failing tests before declaring them obsolete. Weak assertions
+can need improvement rather than deletion; do not remove tests to get a pass.
+Check fixture, snapshot and data consumers, including convention-based discovery
+and generation. For expensive tests, consider setup sharing, frequency and boundaries
+before removing valuable coverage. Respect project coverage and CI requirements.
 
-Evaluate what behavior a test protects and what regression would make
-it fail.
+## Apply and verify coherent changes
 
-Before declaring tests redundant, compare their inputs, assertions,
-configuration, execution layers, failure paths, and discovery conditions.
-Shared helpers or calls to the same function do not establish equivalence.
+Use planning for substantial dependent work. Keep small cleanup lightweight and
+group changes by a clear reason. Complete affected callers, exports, configuration,
+build entries, tests, documentation and links together. Search for dangling
+references after removal or relocation. Avoid unrelated formatting, renaming and
+features. If a bug appears, use debugging only within the authorized scope.
 
-For a proposed deletion, establish that:
+Use testing-and-validation for execution policy and the smallest relevant checks.
+For documentation, inspect retained meaning, accuracy and links; for code,
+dependencies or tests, check affected behavior, discovery and integration as
+appropriate. A passing suite does not prove that a deleted test was redundant
+or an external interface unused. Distinguish pre-existing failures from regressions.
 
-- The protected requirement is no longer applicable; or
-- Remaining tests protect the same behavior under equivalent relevant
-  conditions, including any unique assertions or failure cases.
+During the existing review, inspect removal evidence, preserved requirements,
+remaining duplication and affected references. Fix concrete problems and inspect
+the corrections. Stop when supported cleanup within scope is complete and checked;
+do not keep rewriting until nothing more can be imagined.
 
-Preserve useful regression coverage when production code moves or is
-consolidated. Update the test's target when its requirement still applies.
-
-Inspect skipped or failing tests before deciding they are obsolete.
-They may represent an unresolved defect, supported platform, or temporary
-environment limitation.
-
-Treat weak assertions as candidates for improvement when the underlying
-requirement remains valuable. Do not delete tests merely to obtain a
-passing suite.
-
-Check fixture, snapshot, and test-data consumers before removing them,
-including convention-based discovery and generation workflows.
-
-For test-cost complaints, consider setup sharing, execution frequency,
-and better test boundaries before deleting valuable coverage. Changes
-to CI gates or coverage expectations require support from the requested
-scope and project requirements.
-
-## Apply coherent changes
-
-For substantial cleanup, use implementation-planning to organize
-dependent steps and validation. Keep small cleanups lightweight.
-
-Group changes by a clear reason so humans can review them independently.
-
-Complete the affected relationships together: callers, exports,
-configuration, build entries, tests, documentation, and links as relevant.
-Search again for dangling references after removal or relocation.
-
-Keep behavior changes distinct from mechanical cleanup. If investigation
-reveals a bug, report it and use debugging when diagnosis or repair is
-within the authorized scope.
-
-Avoid mixing unrelated renaming, formatting, redesign, or feature changes
-into cleanup.
-
-Do not create replacement documents, wrappers, aliases, or abstractions
-unless they serve a concrete need. Cleanup should not recreate the same
-maintenance burden in a different form.
-
-## Verify and report
-
-Choose checks from the actual changes:
-
-- Code or configuration: relevant imports, builds, type checks, tests,
-  or execution paths.
-- Tests: expected discovery, remaining assertions, and affected behavior.
-- Documentation: retained information, factual accuracy, commands,
-  links, and navigation.
-- Dependencies or generated artifacts: relevant installation, build,
-  or regeneration behavior.
-
-Use established project tools. A passing suite does not by itself prove
-that a removed test was redundant or that an external interface was unused.
-
-Distinguish pre-existing failures from failures introduced by cleanup.
-
-Inspect deletion evidence, preserved behavior and information, and
-dangling references.
-
-Stop when the supported cleanup within scope is complete and checked.
-Further changes need concrete evidence; do not keep rewriting until
-nothing more can be imagined.
-
-Include in the report:
-
-- What was removed, consolidated, or corrected, and why.
-- Important candidates retained or deferred, with the reason.
-- Any decision still needed from the user.
-
-Do not require a new cleanup report file. Use chat for ordinary findings
-and an existing docs/PLAN.md when substantial planned work warrants it.
-Create another persistent record only when requested or clearly useful.
+Report what changed and why, material items retained or deferred, verification
+limits and any decision needed. Use chat for ordinary findings and the existing
+PLAN for substantial planned work; do not replace removed bloat with a new cleanup
+report or mandatory checklist artifact unless requested or concretely useful.

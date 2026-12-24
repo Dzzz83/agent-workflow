@@ -133,8 +133,8 @@ the appropriate Codex surface if it does not reload the installed files.
 3. Confirm output filtering is enabled at `PreToolUse`. The bundle should not
    register the legacy self-review baseline or continuation hooks. Unrelated
    `UserPromptSubmit` and `Stop` hooks may remain.
-4. Confirm the global instructions require one focused self-review and affected
-   checks only. Small tasks use inline plans and chat diagnoses; complex or
+4. Confirm the global instructions route implementation/self-review to
+   `readable-code` and checks/long-running execution to `testing-and-validation`. Small tasks use inline plans and chat diagnoses; complex or
    continuing work, or explicit requests, use saved plans/investigations. In a
    real coding task, inspect whether the agent follows those instructions;
    absence of a mechanical hook does not prove review completion.
@@ -175,7 +175,7 @@ the cleanup scope or turn an audit into permission to delete files.
 | "Do a full project cleanup and make a handoff" | Full cleanup, affected documentation updates, then the handoff |
 | "Create the handoff only" | Inspect relevant state and write the handoff without preparation changes |
 
-The [handoff skill](../skills/project-handoff/SKILL.md) preserves essential
+The [handoff skill](../skills/handoff-docs/SKILL.md) preserves essential
 context before preparation and writes the final state afterward. Its default
 cleanup stays within the current work and affected areas. Uncertain material
 is retained, and substantial or blocked follow-up work is recorded rather than
@@ -299,3 +299,22 @@ registrations. Originals that existed before installation are restored; a
 previously configured hook may therefore remain. Inspect `/hooks` afterward.
 Empty directories and private recovery backups can remain. Keep backups until
 recovery is no longer needed; do not commit them.
+
+## Project-specific instructions and handoff guard
+
+The global installer intentionally does not overwrite repository AGENTS.md files
+or install project hooks. Pull the matching project repository separately on the
+other machine. DroneSortingProject's `feat/milestone2` branch includes its tailored
+AGENTS.md, concise architecture map, handoff, and `scripts/check_handoff.py` with
+`.codex/hooks.json`. Follow its [handoff setup instructions](https://github.com/Dzzz83/DroneSortingProject/blob/feat/milestone2/docs/setup-and-troubleshooting.md#handoff-word-limit).
+
+Review and trust that project Stop hook locally in `/hooks`; global output-filter
+trust does not activate it. It checks the 600-word handoff ceiling, requests at
+most one correction, then stops with a warning if the check still fails. There
+is no handoff CI workflow or DEBUG size checker. Other projects need their own
+appropriate instructions and hook setup; do not copy ROS/Unity constraints into
+unrelated repositories.
+
+The nine custom skills and global rules are portable source. Provider plugins,
+local models/toolchains, authentication, app preferences and machine-specific
+configuration must be configured through their supported setup on the destination.

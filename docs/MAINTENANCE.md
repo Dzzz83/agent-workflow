@@ -41,6 +41,15 @@ retire owned files from `project-verification` during update. Pre-bundle origina
 are restored rather than deleted; inspect those and any unmanaged legacy copy for
 unique edits before removing the obsolete skill from discovery.
 
+The documentation skills have also been renamed: `implementation-planning` →
+`planning`, `project-handoff` → `handoff-docs`, and `project-architecture` →
+`architecture-docs`. The current checkout is authoritative for names and contents.
+The installer discovers its skill directories rather than a fixed list. Recorded
+updates retire owned old paths; pre-bundle originals may be restored. Inspect
+unmanaged copies of the old names before removing them, and confirm that only
+the intended current skills remain discoverable. Do not copy a whole Codex home
+to migrate credentials, profiles or hook trust.
+
 An output-filter source change creates a new content-addressed runtime directory
 and updates only the owned hook group. Files owned solely by the previous bundle
 deployment are restored/removed according to their recorded originals. Unrelated

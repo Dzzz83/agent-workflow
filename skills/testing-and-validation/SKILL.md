@@ -29,13 +29,20 @@ Choose checks according to the actual change:
 A successful build does not establish runtime correctness. A passing
 unit test does not establish every affected integration path.
 
-Keep the scope proportional. Do not run unrelated suites or introduce
-new tools merely to make verification appear comprehensive.
+Run the smallest set of existing checks that covers changed behavior, relevant
+failure/boundary cases and affected callers or integrations. Do not run unrelated
+suites or introduce tools merely to appear comprehensive. Expand only for concrete
+failures, affected shared dependencies, project requirements or unresolved risk;
+state the reason first. Stop once affected checks pass.
 
 When describing a plan rather than executing work, identify proposed
 checks without presenting them as completed.
 
 ## Reuse valid evidence
+
+Reuse previous results while the relevant code, dependencies, configuration,
+environment and test conditions remain unchanged. Rerun only checks invalidated
+by changes or new evidence; do not rerun just to refresh a report.
 
 Add or update tests when they protect meaningful behavior or a relevant
 regression.
@@ -86,8 +93,35 @@ Inspect filtered summaries first. Read relevant sections of saved full
 logs when needed to understand failures, warnings, missing execution,
 or other uncertainty.
 
-For workflows outside the filter's supported scope, use the established
-unfiltered workflow and assess its actual output.
+For workflows outside the filter's supported scope, including background training
+and demos, use the established launcher and persistent-output mechanism. Do not
+force those workflows through the filter or disable necessary output capture.
+
+## Hand back long-running validation
+
+Finish short focused checks and interpret their results. For model training,
+lengthy Unity demos, benchmarks or other long-running validation, launch with the
+established background runner and persistent logs/results. Confirm that the job
+will survive the end of the tool call and chat turn; a session identifier alone
+is not proof of that. Preserve run limits, failure stops, resource safeguards
+and required review gates rather than relying on an agent watching the process.
+
+Reuse existing diagnostics. Add targeted debug logging only where necessary to
+answer the validation question; avoid per-frame or per-step log floods.
+
+Perform a bounded startup check: confirm the intended configuration/run identity,
+that useful output is being written, and that no immediate failure needs action.
+Startup is not completion. Then end the turn, leaving the job running. Do not poll,
+tail logs, sleep or wait until it completes unless the user explicitly requests
+monitoring. If startup fails, diagnose that failure within scope; if the available
+launcher cannot preserve the run, report the blocker rather than claim a launch.
+
+Report the run identity, output paths, stopping conditions and pending validation.
+Tell the user to prompt again when results are ready. Do not mark the task verified
+or complete while necessary results remain pending. On the follow-up, inspect the
+existing job and fresh result artifacts before considering any rerun. Do not
+launch duplicate jobs or automatically restart failures. Interpret the final
+outcome using the evidence rules below.
 
 ## Interpret the evidence
 

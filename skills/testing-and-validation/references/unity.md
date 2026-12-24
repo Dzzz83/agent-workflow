@@ -7,7 +7,9 @@ Run checks through a standalone terminal tool call with the working
 directory set through the tool. Avoid shell chaining, pipes,
 redirection, and shell expansions.
 
-Let the test runner control completion. Avoid adding `-quit`.
+Let the test runner control process completion. Avoid adding `-quit`. This does
+not require the agent to watch it until completion: apply the skill's long-run
+handback policy when appropriate and inspect final results on the user's follow-up.
 
 Preserve required project flags, test platform, selections, result
 paths, and other established invocation requirements.

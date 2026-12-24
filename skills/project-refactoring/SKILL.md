@@ -87,7 +87,7 @@ keep their purposes and verification distinguishable.
 
 ## Plan and establish protection
 
-Use implementation-planning for coordinated changes or consequential
+Use planning for coordinated changes or consequential
 design choices, reusing the project's existing plan location.
 
 State the intended structure, affected boundaries, acceptance criteria,
@@ -146,7 +146,7 @@ Distinguish demonstrated structural changes from predicted benefits,
 such as faster future development.
 
 Update existing architecture documentation when implemented
-relationships change; use project-architecture where applicable.
+relationships change; use architecture-docs where applicable.
 
 ## Finish within the selected scope
 
